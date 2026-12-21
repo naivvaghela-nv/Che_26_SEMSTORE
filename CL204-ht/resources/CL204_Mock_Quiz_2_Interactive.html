@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL204 Heat Transfer | Mock Quiz 2</title>
+<style>
+  :root { color-scheme: light; }
+  body { font-family: Arial, Helvetica, sans-serif; max-width: 840px; padding: 0 18px 40px; margin: 24px auto; color: #202020; line-height: 1.48; background: #fff; }
+  h1 { font-size: 1.65rem; margin-bottom: 4px; }
+  .sub { color: #525252; margin-top: 0; }
+  .rules { border: 1px solid #ccc; padding: 12px 14px; background: #fafafa; margin-bottom: 16px; }
+  .toolbar { position: sticky; top: 0; padding: 12px 0; background: rgba(255,255,255,.97); border-bottom: 1px solid #ccc; z-index: 2; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+  button { padding: 9px 12px; background: #f8f8f8; color: #222; border: 1px solid #999; border-radius: 4px; cursor: pointer; font-size: .94rem; }
+  button.primary { background: #22558a; color: white; border-color: #22558a; font-weight: 600; }
+  button:hover { filter: brightness(.94); }
+  button:focus-visible,input:focus-visible { outline: 2px solid #22558a; outline-offset: 2px; }
+  .status { margin-left: auto; color: #555; font-size: .92rem; }
+  .question { padding: 18px 0; border-bottom: 1px solid #d7d7d7; }
+  .question h2 { font-size: 1.03rem; font-weight: 600; margin: 0 0 11px; }
+  label.option { display: flex; align-items: flex-start; gap: 9px; padding: 6px 8px; border-radius: 3px; cursor: pointer; }
+  label.option input { flex: none; margin-top: 4px; }
+  label.option:hover { background: #f6f6f6; }
+  label.correct-option { background: #e9f6ec; }
+  label.wrong-option { background: #fdeceb; }
+  .feedback { margin-top: 12px; padding: 11px 12px; border-left: 4px solid #9aa0a6; background: #f7f7f7; font-size: .94rem; }
+  .feedback.good { border-left-color: #27823c; }
+  .feedback.bad { border-left-color: #bd3333; }
+  .feedback p { margin: 6px 0; }
+  .feedback .tag { font-size: .88rem; color: #555; }
+  .summary { border: 1px solid #888; padding: 14px; margin: 18px 0; background: #f8f8f8; }
+  .summary h2 { margin: 0 0 6px; font-size: 1.27rem; }
+  .summary ul { margin-top: 7px; }
+  .hidden { display: none !important; }
+  footer { margin-top: 24px; color: #555; font-size: .89rem; border-top: 1px solid #ddd; padding-top: 12px; }
+  @media print { .toolbar, button, .rules .noprint { display: none !important; } body{ max-width:none; } .question{ break-inside: avoid; } }
+</style>
+</head>
+<body>
+<h1>CL204 | Mock Quiz 2</h1>
+<p class="sub">Heat Transfer · 30 questions · 30 marks · Suggested duration: 90 minutes</p>
+<div class="rules"><strong>Instructions:</strong> Select one correct option (A–D) for each question. Questions mix reasoning and numerical calculations, following the style of Quiz 1. Use a calculator if needed. Answers and explanations appear <strong>only after you press “Check answers.”</strong> This is an original practice quiz, not an official or predicted paper.</div>
+<div class="toolbar">
+  <button class="primary" id="gradeBtn" type="button">Check answers</button>
+  <button id="retryBtn" class="hidden" type="button">Retry mistakes</button>
+  <button id="allBtn" class="hidden" type="button">Show full quiz</button>
+  <button id="resetBtn" type="button">Start over</button>
+  <span class="status" id="status" aria-live="polite">0 of 30 answered</span>
+</div>
+<div id="results" class="hidden" role="status" aria-live="polite"></div>
+<main id="quiz"></main>
+<footer>Based on the uploaded Quiz 1 question style and Quiz 2 study material: external/internal forced convection, tube banks, free convection, heat exchangers, boiling and condensation. All questions are newly authored. This file runs entirely offline; no data is sent anywhere.</footer>
+<script>
+'use strict';
+const questions = [{"topic":"External forced convection","q":"For laminar flow over an isothermal flat plate, Nu<sub>x<\/sub> = 0.332 Re<sub>x<\/sub><sup>1/2<\/sup>Pr<sup>1/3<\/sup> and Nū<sub>L<\/sub> = 0.664 Re<sub>L<\/sub><sup>1/2<\/sup>Pr<sup>1/3<\/sup>. At x = L, what is h̄<sub>L<\/sub>/h<sub>x=L<\/sub>?","why":"At x = L, both Nusselt numbers use the same length L, k and Re<sub>L<\/sub>. Therefore h̄<sub>L<\/sub>/h<sub>x=L<\/sub> = 0.664/0.332 = 2. An average coefficient is not the local coefficient at the plate end.","trap":"Confusing local heat-transfer coefficient with its length average.","id":1,"options":["1.0","2.0","4.0","0.5"],"correct":1},{"topic":"External forced convection","q":"For a laminar boundary layer on an isothermal flat plate, with constant approach speed and fluid properties, the local h<sub>x<\/sub> varies as x<sup>−1/2<\/sup>. If the position moves from x = 0.10 m to x = 0.40 m, what is h<sub>0.40<\/sub>/h<sub>0.10<\/sub>?","why":"h<sub>x<\/sub> ∝ 1/√x. Hence h(0.40)/h(0.10) = √(0.10/0.40) = 1/2. The thermal boundary layer grows downstream and the local coefficient falls.","trap":"Reversing the position ratio, or using x instead of √x.","id":2,"options":["2.00","4.00","0.25","0.50"],"correct":3},{"topic":"External forced convection","q":"A smooth flat plate has Re<sub>L<\/sub> = 8 × 10<sup>5<\/sup>. Assume transition starts near Re<sub>x,c<\/sub> = 5 × 10<sup>5<\/sup>. Which model best describes its boundary layer along the plate?","why":"Re<sub>x<\/sub> increases as x increases. It passes the stated critical Reynolds number before reaching L. The plate has an initial laminar region followed by a downstream transition/turbulent region; do not blindly apply a full-plate laminar or fully turbulent correlation.","trap":"Using Re at the end of the plate to label every upstream location.","id":3,"options":["Laminar near the leading edge, with a downstream turbulent region","Entirely turbulent from the leading edge","Entirely laminar because the leading edge is laminar","Neither laminar nor turbulent at any position"],"correct":0},{"topic":"External forced convection","q":"Air flows across an isolated circular cylinder. At fixed air speed and viscosity, the cylinder diameter is doubled. What happens to Re<sub>D<\/sub>?","why":"Re<sub>D<\/sub> = U∞D/ν. If U∞ and ν are unchanged, Re<sub>D<\/sub> is directly proportional to D. Diameter is the characteristic length for crossflow over a cylinder.","trap":"Using a plate-length or area relationship instead of the cylinder diameter.","id":4,"options":["It halves","It doubles","It stays the same","It becomes four times larger"],"correct":1},{"topic":"Tube banks","q":"In an aligned tube bank, the transverse pitch is S<sub>T<\/sub> = 50 mm, tube diameter D = 20 mm, and approach speed U∞ = 3.0 m/s. Using U<sub>max<\/sub> = U∞S<sub>T<\/sub>/(S<sub>T<\/sub> − D), find the maximum gap velocity.","why":"The fluid accelerates through the reduced area between tubes: U<sub>max<\/sub> = 3(50)/(50 − 20) = 5.0 m/s. The approach velocity is not the velocity in the narrow gap.","trap":"Using the free-stream speed directly in a tube-bank Reynolds number.","id":5,"options":["1.8 m/s","5.0 m/s","7.5 m/s","3.0 m/s"],"correct":1},{"topic":"Tube banks","q":"A staggered bank has S<sub>T<\/sub> = 40 mm, S<sub>L<\/sub> = 15 mm, D = 20 mm and U∞ = 1.5 m/s. Use S<sub>D<\/sub> = √[S<sub>L<\/sub>² + (S<sub>T<\/sub>/2)²] and the smaller of (S<sub>T<\/sub> − D) and 2(S<sub>D<\/sub> − D). What is U<sub>max<\/sub>?","why":"S<sub>D<\/sub> = √(15² + 20²) = 25 mm. Transverse opening = 40 − 20 = 20 mm; combined diagonal opening = 2(25 − 20) = 10 mm, which controls. U<sub>max<\/sub> = 1.5(40/10) = 6.0 m/s.","trap":"Ignoring the narrower diagonal passage in staggered tube banks.","id":6,"options":["8.0 m/s","6.0 m/s","3.0 m/s","1.5 m/s"],"correct":1},{"topic":"Internal forced convection","q":"Water flows in a circular pipe with ρ = 1000 kg/m³, μ = 0.001 Pa·s, mean speed 0.10 m/s and diameter 0.020 m. What is its Reynolds number and usual regime?","why":"Re<sub>D<\/sub> = ρUD/μ = (1000)(0.10)(0.020)/0.001 = 2000. The usual internal-pipe guide treats Re below about 2300 as laminar.","trap":"Dropping a factor of 10, or treating a low Reynolds number as turbulent.","id":7,"options":["Re = 200; laminar","Re = 20,000; transitional","Re = 2000; laminar","Re = 2000; fully turbulent"],"correct":2},{"topic":"Internal forced convection","q":"For fully developed laminar flow of a Newtonian fluid in a circular tube, with a constant wall temperature, which standard Nusselt number is appropriate (under the usual ideal assumptions)?","why":"For fully developed laminar circular-tube flow, uniform wall temperature gives Nu = 3.66. Nu = 4.36 applies to uniform wall heat flux. The other expressions are turbulent-pipe or laminar-flat-plate correlations.","trap":"Mixing constant-wall-temperature and constant-wall-heat-flux boundary conditions.","id":8,"options":["Nu<sub>D<\/sub> = 0.664 Re<sup>1/2<\/sup>Pr<sup>1/3<\/sup>","Nu<sub>D<\/sub> = 3.66","Nu<sub>D<\/sub> = 4.36","Nu<sub>D<\/sub> = 0.023 Re<sup>0.8<\/sup>Pr<sup>0.4<\/sup>"],"correct":1},{"topic":"Internal forced convection","q":"A fully developed laminar pipe flow is maintained at uniform wall heat flux rather than uniform wall temperature. What standard Nusselt number should be used for the circular tube (ideal properties and boundary conditions)?","why":"The fully developed laminar circular-tube value is Nu = 4.36 for uniform heat flux and Nu = 3.66 for uniform wall temperature. These are not interchangeable.","trap":"Applying the right formula to the wrong thermal boundary condition.","id":9,"options":["0.664","4.36","0.023","3.66"],"correct":1},{"topic":"Internal forced convection","q":"A turbulent-pipe correlation has Nu ∝ Re<sup>0.8<\/sup>Pr<sup>n<\/sup>. The mean velocity doubles while D and all fluid properties stay fixed and the correlation remains valid. Approximately how does h change?","why":"Re ∝ U, Nu ∝ Re<sup>0.8<\/sup>, and h = Nuk/D. Therefore h<sub>new<\/sub>/h<sub>old<\/sub> = 2<sup>0.8<\/sup> ≈ 1.74, not 2.0.","trap":"Assuming a heat-transfer correlation scales linearly with velocity.","id":10,"options":["It remains unchanged","It increases by about 1.74 times","It increases by 4 times","It doubles exactly"],"correct":1},{"topic":"Internal forced convection","q":"A pipe has Re<sub>D<\/sub> = 2800. Using the usual 2300–4000 transition guideline, which is the most defensible action?","why":"Re = 2800 lies in the usual transition range. A high-Re turbulent correlation may be outside its stated validity and a fully developed laminar formula is not automatically defensible either.","trap":"Choosing a familiar equation without checking the flow regime.","id":11,"options":["Conclude that convection cannot occur","Automatically use a high-Re turbulent correlation with no qualification","Automatically use fully developed laminar Nu = 3.66","Treat the flow as transitional and check correlation validity"],"correct":3},{"topic":"Internal forced convection","q":"In a pipe, Nu<sub>D<\/sub> = 4.36, fluid thermal conductivity k<sub>f<\/sub> = 0.60 W/(m·K), and D = 0.020 m. Calculate h.","why":"Nu<sub>D<\/sub> = hD/k<sub>f<\/sub>, so h = Nu<sub>D<\/sub> k<sub>f<\/sub>/D = 4.36(0.60)/0.020 = 130.8 W/(m²·K). The 109.8 option comes from using Nu = 3.66.","trap":"Confusing the solid and fluid conductivity, or swapping Nu = 3.66 and 4.36.","id":12,"options":["0.145 W/(m²·K)","261.6 W/(m²·K)","130.8 W/(m²·K)","109.8 W/(m²·K)"],"correct":2},{"topic":"Natural convection","q":"A heated vertical plate is placed in initially still air. Which mechanism primarily creates the flow next to the plate in free (natural) convection?","why":"Air next to the hot plate becomes less dense than surrounding cooler air. Gravity acting on the density difference drives motion. No fan or imposed bulk velocity is required.","trap":"Confusing the driving mechanisms of forced and natural convection.","id":13,"options":["Buoyancy produced by temperature-dependent density differences","Thermal conductivity becoming zero near the wall","Radiation pressure acting on the air","An externally imposed pump pressure difference"],"correct":0},{"topic":"Natural convection","q":"For natural convection, Gr = gβΔTL³/ν². If the characteristic length L is doubled while g, β, ΔT and ν are unchanged, by what factor does Gr change?","why":"Gr contains L³, so Gr<sub>new<\/sub>/Gr<sub>old<\/sub> = 2³ = 8. In convection, always check the exponent on the characteristic length.","trap":"Forgetting that length appears cubed in the Grashof number.","id":14,"options":["8","4","16","2"],"correct":0},{"topic":"Natural convection","q":"For an ideal gas near a mean/film temperature of 300 K, approximately what thermal expansion coefficient β is used in simple free-convection calculations?","why":"For an ideal gas, β ≈ 1/T with absolute temperature in kelvin. Thus β ≈ 1/300 K⁻¹. Using the numerical Celsius temperature in this relation is incorrect.","trap":"Substituting Celsius rather than kelvin into β = 1/T.","id":15,"options":["300 K⁻¹","0 K⁻¹ for all ideal gases","1/300 K⁻¹ ≈ 0.00333 K⁻¹","1/27 K⁻¹"],"correct":2},{"topic":"Natural convection","q":"A free-convection problem gives Gr = 2.0 × 10<sup>7<\/sup> and Pr = 0.70. What is Ra?","why":"Ra = Gr × Pr = (2.0 × 10⁷)(0.70) = 1.4 × 10⁷. Rayleigh number combines buoyancy with thermal diffusivity effects through Pr.","trap":"Dividing by Pr or treating Ra and Gr as always identical.","id":16,"options":["1.4 × 10⁷","1.4 × 10⁻⁷","2.86 × 10⁷","2.0 × 10⁷"],"correct":0},{"topic":"Heat exchangers","q":"A two-stream heat exchanger is insulated from the surrounding room. Hot fluid cools and cold fluid warms. For a control volume around BOTH streams and the exchanger, which statement is correct?","why":"The whole exchanger is adiabatic to its surroundings: Q̇<sub>external<\/sub> = 0. Heat still crosses the internal wall from the hot stream to the cold stream, so the hot-side loss equals the cold-side gain.","trap":"Using the heat transferred between channels as heat crossing the outer control volume.","id":17,"options":["External Q̇ = 0, but heat is transferred internally from hot to cold","External Q̇ equals the hot-side duty and is positive","External Q̇ equals the cold-side duty and is positive","No energy passes from the hot stream to the cold stream"],"correct":0},{"topic":"Heat exchangers","q":"In a parallel-flow exchanger, hot fluid goes from 100°C to 70°C while cold fluid goes from 20°C to 50°C. What is the log-mean temperature difference (LMTD)?","why":"For parallel flow, ΔT<sub>1<\/sub> = 100 − 20 = 80 K and ΔT<sub>2<\/sub> = 70 − 50 = 20 K. Thus LMTD = (80 − 20)/ln(80/20) = 60/ln 4 ≈ 43.3 K.","trap":"Using arithmetic mean or pairing opposite exchanger ends.","id":18,"options":["50.0 K","43.3 K","30.0 K","60.0 K"],"correct":1},{"topic":"Heat exchangers","q":"Using the SAME four temperatures as the previous question (hot 100→70°C; cold 20→50°C), what is the counter-current LMTD?","why":"In counter-current flow, ΔT<sub>1<\/sub> = 100 − 50 = 50 K, ΔT<sub>2<\/sub> = 70 − 20 = 50 K. When the two terminal differences are equal, their LMTD is that common value: 50 K.","trap":"Using the parallel-flow terminal pairings for a counter-current exchanger.","id":19,"options":["50.0 K","20.0 K","80.0 K","43.3 K"],"correct":0},{"topic":"Heat exchangers","q":"A counter-current exchanger has C<sub>h<\/sub> = 2 kW/K, C<sub>c<\/sub> = 4 kW/K, T<sub>h,in<\/sub> = 80°C and T<sub>c,in<\/sub> = 30°C. Actual heat transfer is 75 kW. What is its effectiveness ε?","why":"C<sub>min<\/sub> = 2 kW/K and Q̇<sub>max<\/sub> = C<sub>min<\/sub>(T<sub>h,in<\/sub> − T<sub>c,in<\/sub>) = 2(50) = 100 kW. So ε = Q̇/Q̇<sub>max<\/sub> = 75/100 = 0.75.","trap":"Using C<sub>max<\/sub> instead of C<sub>min<\/sub> in the maximum possible heat-transfer rate.","id":20,"options":["1.50","0.75","0.375","0.60"],"correct":1},{"topic":"Heat exchangers","q":"An insulated exchanger has hot-side heat-capacity rate C<sub>h<\/sub> = 2 kW/K, with hot water cooling 95→75°C. Cold-side rate is C<sub>c<\/sub> = 4 kW/K and the cold inlet is 25°C. Find the cold outlet temperature.","why":"Q̇ = C<sub>h<\/sub>(95 − 75) = 2(20) = 40 kW. For cold water, Q̇ = C<sub>c<\/sub>(T<sub>c,out<\/sub> − 25), so 40 = 4(T<sub>c,out<\/sub> − 25). Hence T<sub>c,out<\/sub> = 35°C.","trap":"Using one stream’s temperature change directly as the other stream’s temperature change.","id":21,"options":["15°C","55°C","35°C","45°C"],"correct":2},{"topic":"Heat exchangers","q":"Fouling adds a deposit layer to a heat-exchanger surface. With the other thermal resistances unchanged, what happens to the overall heat-transfer coefficient U?","why":"Fouling introduces additional positive thermal resistance in series. Since 1/(UA) represents the total resistance on a chosen area basis, increasing resistance reduces overall conductance and therefore U on that area basis.","trap":"Confusing more deposit material with more heat-transfer area.","id":22,"options":["U decreases because the overall thermal resistance increases","U remains exactly unchanged","U increases because more solid material conducts heat","U becomes infinite regardless of fouling thickness"],"correct":0},{"topic":"Heat exchangers","q":"A multipass exchanger has a counter-current reference LMTD of 40 K and a stated LMTD correction factor F = 0.80. What effective temperature difference should appear in Q̇ = UA(F × LMTD)?","why":"The corrected temperature difference is F × LMTD = 0.80(40) = 32 K. A correction factor less than one reduces the ideal counter-current driving force for the same terminal temperatures.","trap":"Omitting the correction factor or dividing by it instead of multiplying.","id":23,"options":["50 K","48 K","40 K","32 K"],"correct":3},{"topic":"Boiling","q":"On the familiar pool-boiling curve, what is the critical heat flux (CHF) point?","why":"As wall superheat increases in nucleate boiling, heat flux rises to a maximum called CHF (often associated with departure from nucleate boiling). Past this, vapor coverage may strongly change the heat-transfer mechanism.","trap":"Equating CHF with the onset of boiling, rather than a maximum on the boiling curve.","id":24,"options":["The first temperature at which any evaporation occurs","The heat flux at which the liquid and wall have the same temperature","The lowest heat flux possible in the film-boiling regime","The maximum heat flux reached near the upper end of the nucleate-boiling regime"],"correct":3},{"topic":"Boiling","q":"After the critical-heat-flux point, a pool-boiling system enters the transition-boiling region. Which statement can be true as the wall superheat increases further?","why":"In transition boiling, increasingly intermittent vapor blankets can reduce heat transfer as wall superheat rises; the classic boiling curve slopes downward from CHF toward the minimum heat-flux point.","trap":"Assuming that larger temperature difference always guarantees larger boiling heat flux.","id":25,"options":["The wall temperature must equal the bulk-liquid temperature","The latent heat of vaporization becomes zero","Heat flux must increase monotonically through every regime","Heat flux can decrease because a growing vapor layer impedes liquid contact"],"correct":3},{"topic":"Boiling","q":"A heater surface is hot enough for bubbles to form, but the BULK liquid remains below its saturation temperature at the given pressure. Which description best fits this condition?","why":"Subcooled boiling can occur locally at a sufficiently hot surface even while bulk liquid is below its saturation temperature. Vapor bubbles may condense when they enter the cooler bulk liquid.","trap":"Assuming bulk-liquid saturation is required before any near-wall boiling is possible.","id":26,"options":["Superheated vapor at the heater wall only","Filmwise condensation","No boiling is possible anywhere until all bulk liquid reaches saturation","Subcooled boiling; bubbles may form near the wall and collapse in the cooler bulk"],"correct":3},{"topic":"Condensation","q":"At comparable operating conditions, why does dropwise condensation generally provide a higher heat-transfer coefficient than filmwise condensation?","why":"A continuous liquid film adds conduction resistance. In dropwise condensation, parts of the surface remain relatively exposed as droplets form and depart, usually increasing heat-transfer performance.","trap":"Treating all condensation surface patterns as having the same thermal resistance.","id":27,"options":["Dropwise condensation eliminates latent heat","Droplets expose portions of the surface and avoid a continuous insulating liquid film","A continuous condensate film has zero thermal resistance","Condensation only occurs at temperatures above saturation"],"correct":1},{"topic":"Condensation","q":"During laminar film condensation of saturated vapor on a cooled vertical plate, how does the local heat-transfer coefficient usually change as the distance DOWN from the top increases?","why":"Liquid condensate accumulates as it flows down the plate, increasing film thickness and conduction resistance. In the classical laminar-film model, local h typically decreases with downward distance.","trap":"Assuming more condensate always improves heat transfer.","id":28,"options":["It remains exactly constant along the entire plate","It immediately becomes zero below the first droplet","It increases without limit as the film thickens","It decreases as the condensate film thickens"],"correct":3},{"topic":"Condensation","q":"Saturated steam condenses at 0.050 kg/s with h<sub>fg<\/sub> = 2200 kJ/kg. The resulting liquid is THEN cooled a further 10 K with c<sub>p<\/sub> = 4.2 kJ/(kg·K). What total heat-removal RATE is required?","why":"Per kg, enthalpy removed is h<sub>fg<\/sub> + c<sub>p<\/sub>ΔT = 2200 + 4.2(10) = 2242 kJ/kg. Thus Q̇<sub>removed<\/sub> = 0.050(2242) = 112.1 kW. The 110-kW option omits subcooling.","trap":"Counting only latent heat when the condensate also undergoes sensible cooling.","id":29,"options":["110.0 kW","220.0 kW","2.1 kW","112.1 kW"],"correct":3},{"topic":"Condensation / exchangers","q":"Pure saturated steam condenses at essentially constant temperature in a heat exchanger; the coolant enters and leaves at the same two specified temperatures. Under a constant-U model, what happens to the LMTD if the coolant flow arrangement is switched between parallel and counter-current?","why":"If the hot stream is everywhere at one saturation temperature T<sub>sat<\/sub>, the terminal gaps are T<sub>sat<\/sub> − T<sub>c,in<\/sub> and T<sub>sat<\/sub> − T<sub>c,out<\/sub>. Switching the flow direction only swaps their order; the logarithmic mean is unchanged.","trap":"Applying the usual counter-current advantage without noticing the isothermal condensing side.","id":30,"options":["The counter-current LMTD must always be exactly twice as large","The parallel-flow LMTD must be zero","The LMTD is unchanged because the two terminal temperature differences are merely interchanged","The LMTD equals the arithmetic mean for every condensing exchanger"],"correct":2}];
+const letters = ['A','B','C','D'];
+let answers = {};
+let graded = false;
+let retryIds = null;
+let originalWrongIds = [];
+const quizEl = document.getElementById('quiz');
+const resultsEl = document.getElementById('results');
+const statusEl = document.getElementById('status');
+const gradeBtn = document.getElementById('gradeBtn');
+const retryBtn = document.getElementById('retryBtn');
+const allBtn = document.getElementById('allBtn');
+const resetBtn = document.getElementById('resetBtn');
+try { const saved = localStorage.getItem('cl204_mock_quiz2_v1'); if (saved) answers = JSON.parse(saved); } catch (_) { /* File URLs may disable storage. Quiz still works. */ }
+function persist() { try { localStorage.setItem('cl204_mock_quiz2_v1', JSON.stringify(answers)); } catch (_) {} }
+function shownQuestions() { return retryIds ? questions.filter(q => retryIds.includes(q.id)) : questions; }
+function updateStatus() {
+  const visible = shownQuestions();
+  const completed = visible.filter(q => Object.prototype.hasOwnProperty.call(answers,q.id)).length;
+  statusEl.textContent = completed + ' of ' + visible.length + ' answered' + (retryIds ? ' (retry)' : '');
+}
+function render() {
+  quizEl.innerHTML = '';
+  for (const q of shownQuestions()) {
+    const article = document.createElement('article');
+    article.className = 'question';
+    article.id = 'q' + q.id;
+    const heading = document.createElement('h2');
+    heading.innerHTML = 'Q' + q.id + '. ' + q.q;
+    article.appendChild(heading);
+    const fieldset = document.createElement('fieldset');
+    fieldset.style.cssText = 'border:0;padding:0;margin:0;min-width:0;';
+    fieldset.setAttribute('aria-label','Choices for question ' + q.id);
+    q.options.forEach((option,i) => {
+      const label = document.createElement('label');
+      label.className = 'option';
+      if (graded && i === q.correct) label.classList.add('correct-option');
+      if (graded && answers[q.id] === i && i !== q.correct) label.classList.add('wrong-option');
+      const input = document.createElement('input');
+      input.type = 'radio'; input.name = 'q' + q.id; input.value = String(i);
+      input.checked = answers[q.id] === i;
+      input.disabled = graded;
+      input.addEventListener('change', () => { answers[q.id]=i; persist(); updateStatus(); });
+      const span = document.createElement('span');
+      span.innerHTML = '<strong>' + letters[i] + '.</strong> ' + option;
+      label.append(input,span); fieldset.appendChild(label);
+    });
+    article.appendChild(fieldset);
+    if (graded) {
+      const picked = answers[q.id];
+      const good = picked === q.correct;
+      const panel = document.createElement('div');
+      panel.className = 'feedback ' + (good ? 'good' : 'bad');
+      const verdict = good ? 'Correct' : (picked === undefined ? 'Not answered' : 'Incorrect');
+      panel.innerHTML = '<strong>' + verdict + '.</strong> Correct answer: <strong>' + letters[q.correct] + '.</strong> ' + q.options[q.correct] +
+        '<p><strong>Reason:</strong> ' + q.why + '</p>' +
+        '<p class="tag"><strong>Common mistake:</strong> ' + q.trap + '</p>';
+      article.appendChild(panel);
+    }
+    quizEl.appendChild(article);
+  }
+  updateStatus();
+  gradeBtn.classList.toggle('hidden',graded);
+  retryBtn.classList.toggle('hidden', !graded);
+  allBtn.classList.toggle('hidden',retryIds === null);
+}
+function grade() {
+  const visible = shownQuestions();
+  const unanswered = visible.filter(q => answers[q.id] === undefined).length;
+  if (unanswered && !window.confirm('You have ' + unanswered + ' unanswered question(s). Submit anyway? They will be marked incorrect.')) return;
+  graded=true;
+  const correct = visible.filter(q => answers[q.id] === q.correct).length;
+  const wrong = visible.filter(q => answers[q.id] !== q.correct);
+  originalWrongIds=wrong.map(q=>q.id);
+  const byTopic = {};
+  for (const q of visible) {
+    if (!byTopic[q.topic]) byTopic[q.topic] = {good:0,total:0};
+    byTopic[q.topic].total++;
+    if (answers[q.id]===q.correct) byTopic[q.topic].good++;
+  }
+  const weak = Object.entries(byTopic).filter(([_,x]) => x.good < x.total)
+    .map(([name,x]) => name + ' (' + x.good + '/' + x.total + ')');
+  resultsEl.classList.remove('hidden');
+  resultsEl.className = 'summary';
+  resultsEl.innerHTML = '<h2>Your score: ' + correct + ' / ' + visible.length + '</h2>' +
+    '<p>' + (correct===visible.length ? 'All correct. Check explanations for the underlying assumptions.' :
+    'Review the ' + wrong.length + ' missed or unanswered question(s) below. Red marks your selection; green marks the correct option.') + '</p>' +
+    (weak.length ? '<p><strong>Topics to revise:</strong> ' + weak.join('; ') + '.</p>' : '') +
+    '<p><strong>Answer key:</strong> ' + visible.map(q=>'Q'+q.id+' '+letters[q.correct]).join(' · ') + '</p>' +
+    '<p><strong>Next step:</strong> Use “Retry mistakes” for a targeted second attempt, or “Start over” for a clean paper.</p>';
+  retryBtn.disabled = wrong.length===0;
+  render();
+  window.scrollTo(0,0);
+}
+function retry() {
+  if (!originalWrongIds.length) return;
+  retryIds=originalWrongIds.slice();
+  for (const id of retryIds) delete answers[id];
+  persist(); graded=false;
+  resultsEl.className='hidden'; resultsEl.innerHTML='';
+  render(); window.scrollTo(0,0);
+}
+function showAll() { retryIds=null; graded=false; resultsEl.className='hidden'; resultsEl.innerHTML=''; render(); }
+function reset() {
+  if (!window.confirm('Erase all selections and start again?')) return;
+  answers={}; retryIds=null; graded=false; originalWrongIds=[];
+  persist(); resultsEl.className='hidden'; resultsEl.innerHTML=''; render(); window.scrollTo(0,0);
+}
+gradeBtn.addEventListener('click',grade);
+retryBtn.addEventListener('click',retry);
+allBtn.addEventListener('click',showAll);
+resetBtn.addEventListener('click',reset);
+render();
+</script>
+</body>
+</html>

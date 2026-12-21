@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A plain-English explanation of Introduction to Philosophy Lecture 14: thought experiments, the Chinese Room, the Turing Test, LLMs, meaning, selfhood, and Churchland's unfinished response.">
+  <title>Lecture 14 Explained | Introduction to Philosophy</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink:#1d2936;--sub:#516174;--paper:#ffffff;--bg:#f3f5f8;
+      --line:#dae1e8;--deep:#142c3b;--deep2:#213e4e;--teal:#137d86;
+      --teal-dark:#09636c;--pale:#edf7f7;--amber:#8a5a1f;--amber-bg:#fff7e9;
+      --soft:#f7f9fb;--shadow:0 12px 40px rgba(21,37,54,.07);
+    }
+    * {box-sizing:border-box}
+    html {scroll-behavior:smooth;scroll-padding-top:32px}
+    body {margin:0;background:var(--bg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);font-size:16px;line-height:1.72}
+    a {color:var(--teal-dark)} a:hover {text-decoration-thickness:2px}
+    .progress {position:fixed;left:0;right:auto;top:0;width:0;height:4px;background:var(--teal);z-index:100}
+    .masthead {background:linear-gradient(122deg,#122c3b 0%,#153f50 63%,#1b6670 100%);color:#fff;position:relative;overflow:hidden}
+    .masthead:after {content:"";position:absolute;right:-80px;top:-120px;width:550px;height:550px;border:1px solid rgba(255,255,255,.10);border-radius:50%;box-shadow:0 0 0 68px rgba(255,255,255,.025),0 0 0 138px rgba(255,255,255,.022);pointer-events:none}
+    .mast-inner {max-width:1180px;padding:64px 34px 68px;margin:auto;position:relative;z-index:1}
+    .eyebrow {font-size:12px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:#b2e6e5;margin:0 0 14px}
+    h1 {font-size:clamp(36px,4.7vw,61px);line-height:1.11;max-width:850px;letter-spacing:-.045em;margin:0 0 24px;font-weight:770}
+    .lead {font-size:clamp(17px,1.9vw,20px);line-height:1.56;max-width:780px;color:#d5e8ec;margin:0 0 28px}
+    .meta {display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+    .meta span {display:inline-block;padding:6px 12px;border:1px solid rgba(232,255,255,.27);border-radius:30px;font-size:12px;color:#eaf7f8;background:rgba(255,255,255,.06)}
+    .layout {max-width:1180px;margin:0 auto;display:grid;grid-template-columns:260px minmax(0,1fr);align-items:start;gap:34px;padding:38px 26px 80px}
+    aside {position:sticky;top:26px;align-self:start}
+    .toc {background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:20px 12px}
+    .toc-head {padding:0 11px 11px;font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:#597083}
+    .toc a {display:flex;align-items:baseline;gap:10px;color:#4f6373;text-decoration:none;border-radius:9px;padding:9px 11px;font-size:13px;line-height:1.35;transition:background .14s}
+    .toc a:hover,.toc a.active {background:#eaf5f5;color:#0d6b73}
+    .toc a .n {font-weight:750;font-size:11px;opacity:.7;min-width:19px}
+    .toc .divider {height:1px;margin:9px 11px;background:var(--line)}
+    .utility {display:grid;gap:10px;margin-top:15px}
+    button {cursor:pointer;border:1px solid #cddce1;background:white;border-radius:9px;padding:9px 13px;font-weight:680;color:var(--deep);font:inherit;font-size:13px;transition:background .15s}
+    button:hover {background:#eaf5f5}
+    main {min-width:0;max-width:800px}
+    .opening {background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:30px 34px;margin-bottom:22px;box-shadow:var(--shadow)}
+    .opening h2 {font-size:25px;margin:0 0 12px;letter-spacing:-.025em}
+    .opening p {margin:0 0 12px}
+    .anchor-card {background:var(--pale);border-left:4px solid var(--teal);padding:17px 19px;border-radius:0 9px 9px 0;margin:17px 0 2px}
+    .anchor-card strong {font-size:14px;color:var(--teal-dark);display:block;margin-bottom:5px}
+    .anchor-card p {margin:0}
+    section.chapter {background:var(--paper);padding:30px 34px 32px;border-radius:16px;border:1px solid var(--line);margin-bottom:22px;box-shadow:var(--shadow);scroll-margin-top:18px}
+    .section-meta {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+    .sec-num {font-weight:820;color:#0c737a;letter-spacing:.12em;font-size:12px}
+    .page-ref {font-size:12px;color:#61798c;background:#eff4f7;border-radius:25px;padding:2px 9px}
+    h2 {font-size:clamp(24px,3vw,31px);line-height:1.22;letter-spacing:-.03em;margin:0 0 18px;color:var(--deep)}
+    h3 {font-size:18px;line-height:1.35;letter-spacing:-.012em;margin:23px 0 10px;color:#1c3b48}
+    h4 {font-size:15px;margin:18px 0 5px;color:var(--deep)}
+    p {margin:0 0 14px}
+    ul,ol {padding-left:22px;margin:8px 0 17px}
+    li {padding-left:3px;margin:5px 0}
+    .term {color:#125f68;font-weight:740}
+    .simple {background:#f4f8fa;border:1px solid #dfebef;border-radius:11px;padding:16px 18px;margin:20px 0}
+    .simple .label {display:block;color:#0c737a;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;margin-bottom:5px}
+    .simple p:last-child {margin-bottom:0}
+    .caution {background:var(--amber-bg);border-left:4px solid #d6a259;padding:15px 18px;margin:19px 0;border-radius:0 9px 9px 0}
+    .caution strong {color:#84551b}
+    .caution p {margin:5px 0 0}
+    .chain {display:flex;align-items:stretch;gap:9px;margin:20px 0;flex-wrap:wrap}
+    .chain .step {border:1px solid #c8dfe1;border-radius:10px;background:#f4fbfb;color:#154b54;font-size:14px;flex:1 1 120px;min-width:0;text-align:center;padding:13px 11px;display:flex;justify-content:center;align-items:center;line-height:1.35;font-weight:660}
+    .chain .arrow {align-self:center;font-size:19px;font-weight:800;color:var(--teal)}
+    .two-col {display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:17px 0}
+    .compare {border:1px solid var(--line);border-radius:11px;padding:18px;background:#fafcfd}
+    .compare strong {display:block;color:#0e626b;margin-bottom:6px;font-size:16px}
+    .compare p {font-size:14px;margin:0}
+    .table-wrap {overflow-x:auto;margin:17px 0;border-radius:11px;border:1px solid var(--line)}
+    table {border-collapse:collapse;width:100%;font-size:14px;line-height:1.52;min-width:490px}
+    th {background:#eef5f7;color:#234a58;text-align:left;font-size:13px}
+    th,td {padding:12px 15px;border-bottom:1px solid #e2eaef;vertical-align:top}
+    tbody tr:last-child td {border-bottom:0}
+    tbody tr:nth-child(even) {background:#fbfcfd}
+    .quote {border-left:3px solid #98cace;padding:3px 0 3px 17px;font-size:19px;line-height:1.5;letter-spacing:-.013em;color:#284f59;margin:22px 0 24px;font-weight:600}
+    .source-note {font-size:13px;line-height:1.55;color:#5c6c78;border-top:1px solid var(--line);padding-top:15px;margin-top:22px}
+    .recap {display:grid;gap:9px;margin:19px 0 0}
+    .recap .item {display:flex;gap:11px;align-items:baseline;padding:8px 0;border-bottom:1px solid #ebeff2}
+    .recap .item:last-child {border:0}
+    .recap .tick {color:var(--teal);font-weight:850}
+    .recap .item p {margin:0}
+    details.review {border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fbfcfe;margin:10px 0}
+    details.review summary {padding:13px 15px;cursor:pointer;font-weight:700;color:#244655}
+    details.review[open] summary {border-bottom:1px solid var(--line);background:#f0f7f7}
+    details.review .answer {padding:15px 17px;font-size:14px;color:#405563}
+    details.review .answer p:last-child {margin:0}
+    .small {font-size:14px;color:var(--sub)}
+    footer {max-width:1180px;margin:0 auto 70px;padding:0 28px;font-size:13px;color:#607184}
+    .footer-line {border-top:1px solid #ccd9df;padding-top:18px}
+    kbd {background:#f2f5f7;border:1px solid #ccd8de;border-radius:5px;padding:0 4px;font-family:inherit;font-size:.82em}
+    @media(max-width:970px){.layout{grid-template-columns:215px minmax(0,1fr);gap:18px;padding:27px 16px 60px}.toc a{font-size:12px}section.chapter,.opening{padding:25px 24px}.mast-inner{padding:52px 25px 58px}}
+    @media(max-width:740px){aside{position:static}.layout{display:block;padding:16px 12px 50px}.toc{display:none}.utility{display:flex;margin:0 0 14px}.utility button{flex:1}section.chapter,.opening{padding:24px 19px;border-radius:11px;margin-bottom:15px}.mast-inner{padding:42px 20px 48px}.two-col{grid-template-columns:1fr}.chain{gap:7px}.chain .step{flex-basis:42%}.chain .arrow{font-size:15px}.lead{font-size:17px}}
+    @media print{
+      @page {size:A4;margin:17mm 17mm 19mm}
+      body{background:#fff;color:#111;font-size:11pt;line-height:1.53}
+      .masthead{color:#111;background:#fff;border-bottom:3px solid #206f78}.masthead:after{display:none}
+      .mast-inner{padding:0 0 22px}.eyebrow{color:#276873}h1{font-size:29pt;color:#111}.lead{color:#333;font-size:12pt}.meta span{color:#444;border:1px solid #bbb;background:none}
+      .progress,aside,.utility{display:none!important}.layout{display:block;max-width:100%;padding:22px 0 0;margin:0}main{max-width:100%}
+      section.chapter,.opening{border:0;border-radius:0;box-shadow:none;padding:10px 0 8px;margin:0 0 12px;break-inside:auto}
+      section.chapter + section.chapter{border-top:1px solid #bbb;padding-top:20px}
+      h2{font-size:17pt}h3{font-size:12.5pt}h2,h3,h4{break-after:avoid}p,li{orphans:3;widows:3}
+      .simple,.caution,.anchor-card,.compare{break-inside:avoid;background:#f7f7f7;border-color:#bbb}
+      .table-wrap{overflow:visible;break-inside:avoid}table{min-width:0;font-size:9pt}td,th{padding:7px 8px}th{background:#eee}
+      details.review{break-inside:avoid}details.review:not([open]) .answer{display:none}
+      a{color:inherit;text-decoration:none}footer{margin:20px 0 0;padding:0}
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <header class="masthead">
+    <div class="mast-inner">
+      <p class="eyebrow">Introduction to Philosophy · Lecture 14</p>
+      <h1>Can a machine use words without understanding them?</h1>
+      <p class="lead">A step-by-step explanation of the Chinese Room, the Turing Test, language models, meaning, and the self.</p>
+      <div class="meta" aria-label="Document information">
+        <span>Based on a 30-page lecture PDF</span>
+        <span>ASD-STE100-inspired English</span>
+        <span>Explanation and revision guide</span>
+        <span>Works offline</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside aria-label="Document navigation">
+      <nav class="toc">
+        <div class="toc-head">Contents</div>
+        <a href="#overview"><span class="n">00</span><span>Main question</span></a>
+        <a href="#thought-experiments"><span class="n">01</span><span>Thought experiments</span></a>
+        <a href="#cat"><span class="n">02</span><span>Schrödinger's cat</span></a>
+        <a href="#chinese-room"><span class="n">03</span><span>The Chinese Room</span></a>
+        <a href="#syntax-semantics"><span class="n">04</span><span>Syntax and semantics</span></a>
+        <a href="#searle"><span class="n">05</span><span>Searle's argument</span></a>
+        <a href="#turing"><span class="n">06</span><span>The Turing Test</span></a>
+        <a href="#llms"><span class="n">07</span><span>LLMs and prediction</span></a>
+        <a href="#meaning"><span class="n">08</span><span>What is meaning?</span></a>
+        <a href="#self"><span class="n">09</span><span>The question of “I”</span></a>
+        <a href="#human"><span class="n">10</span><span>Human exceptionalism</span></a>
+        <a href="#challenges"><span class="n">11</span><span>Replies and limits</span></a>
+        <div class="divider"></div>
+        <a href="#glossary"><span class="n">12</span><span>Key terms</span></a>
+        <a href="#revision"><span class="n">13</span><span>Revision and answers</span></a>
+      </nav>
+      <div class="utility">
+        <button id="print" type="button">Print / save as PDF</button>
+        <button id="expand" type="button">Show review answers</button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="opening" id="overview">
+        <h2>Start with one question</h2>
+        <p>A system can give an answer that looks correct. But does the system <strong>understand</strong> the answer?</p>
+        <p>This lecture studies that difference. It asks what people mean when they say that a machine <em>thinks</em>, <em>understands</em>, or has a <em>self</em>.</p>
+        <div class="anchor-card">
+          <strong>Central question</strong>
+          <p>Can correct use of symbols show that a system understands the meaning of those symbols?</p>
+        </div>
+        <p class="small" style="margin-top:15px">Reading rule: Keep the instructor's questions separate from proven conclusions. The lecture leaves many questions open.</p>
+      </div>
+
+      <section class="chapter" id="thought-experiments">
+        <div class="section-meta"><span class="sec-num">01 / METHOD</span><span class="page-ref">Source pages 1–3</span></div>
+        <h2>What is a thought experiment?</h2>
+        <p>A <span class="term">thought experiment</span> is an imagined situation. A person uses it to test an idea. The person does not first build a real machine or perform a physical test.</p>
+        <p>The person states the conditions. Then the person asks what must follow from those conditions. Finally, the person uses the result to examine a theory.</p>
+        <div class="chain" aria-label="Steps in a thought experiment">
+          <div class="step">Set the conditions</div><span class="arrow" aria-hidden="true">→</span>
+          <div class="step">Imagine the case</div><span class="arrow" aria-hidden="true">→</span>
+          <div class="step">Check the result</div><span class="arrow" aria-hidden="true">→</span>
+          <div class="step">Test the theory</div>
+        </div>
+        <h3>Three types of possibility</h3>
+        <p>The lecture makes an important distinction. A situation can be easy to imagine but hard to build.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th style="width:32%">Type</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Logical possibility</strong></td><td>The description has no internal contradiction.</td></tr>
+            <tr><td><strong>Physical possibility</strong></td><td>The situation agrees with the laws of nature.</td></tr>
+            <tr><td><strong>Technological possibility</strong></td><td>People can build or do it with available technology.</td></tr>
+          </tbody>
+        </table></div>
+        <p>A philosopher can examine a logically possible case even if people cannot build it today.</p>
+        <h3>Why does the lecture mention Einstein?</h3>
+        <p>The instructor uses Einstein to show the value of imagined situations. A thought experiment can help a scientist find a problem or a new idea.</p>
+        <div class="caution"><strong>Source caution</strong><p>Thought experiments did not establish relativity by themselves. Mathematics and experimental evidence also mattered. The lecture notes make this qualification.</p></div>
+      </section>
+
+      <section class="chapter" id="cat">
+        <div class="section-meta"><span class="sec-num">02 / EXAMPLE</span><span class="page-ref">Source pages 3–4</span></div>
+        <h2>Why does Schrödinger's cat appear?</h2>
+        <p>The class first discusses a known thought experiment from physics. Imagine a cat in a closed box. A radioactive event may operate a device that kills the cat.</p>
+        <p>In the familiar quantum description, the relevant system can have a <span class="term">superposed state</span> before measurement. The lecture uses the words “alive and dead” to show how strange that description seems for a large object.</p>
+        <p>The thought experiment asks a question: How does a quantum description apply to something as large as a cat?</p>
+        <div class="simple"><span class="label">Why this matters for philosophy</span><p>A thought experiment can expose a problem in a concept. It does not have to give a final answer.</p></div>
+        <div class="caution"><strong>Do not make this extra claim</strong><p>The cat example does not show that a conscious person creates reality by looking at it. The notes warn against that simple reading.</p></div>
+      </section>
+
+      <section class="chapter" id="chinese-room">
+        <div class="section-meta"><span class="sec-num">03 / MAIN EXAMPLE</span><span class="page-ref">Source pages 4–8</span></div>
+        <h2>The Chinese Room: how it works</h2>
+        <p><span class="term">John Searle</span> asks us to imagine a room. One person stays inside it. That person does not know Chinese.</p>
+        <p>The person receives Chinese symbols from outside the room. The room contains a detailed rulebook. The rulebook tells the person how to match and change the symbols.</p>
+        <p>The person follows these rules and sends symbols back. The output can look like a good answer to a Chinese speaker.</p>
+        <div class="chain" aria-label="Chinese Room process">
+          <div class="step">Chinese input</div><span class="arrow" aria-hidden="true">→</span>
+          <div class="step">Rulebook</div><span class="arrow" aria-hidden="true">→</span>
+          <div class="step">Symbol operations</div><span class="arrow" aria-hidden="true">→</span>
+          <div class="step">Chinese output</div>
+        </div>
+        <h3>What does the outside observer see?</h3>
+        <p>The observer sees correct Chinese answers. The observer might think that the room understands Chinese.</p>
+        <h3>What does the person inside know?</h3>
+        <p>The person knows the rules for the symbols. But the person still does not know the meaning of the Chinese words.</p>
+        <div class="quote">The output can be correct even when the person who produces it does not understand Chinese.</div>
+        <p>This is the central point of the example. Searle asks whether a computer could operate in a similar way.</p>
+        <div class="simple"><span class="label">Read the analogy carefully</span><p>Input symbols represent the question. The rulebook represents a program. Symbol operations represent computation. Output symbols represent the answer.</p></div>
+      </section>
+
+      <section class="chapter" id="syntax-semantics">
+        <div class="section-meta"><span class="sec-num">04 / TWO KEY TERMS</span><span class="page-ref">Source pages 5–7</span></div>
+        <h2>Syntax is not the same as semantics</h2>
+        <p>The Chinese Room makes a distinction between two types of information.</p>
+        <div class="two-col">
+          <div class="compare"><strong>Syntax</strong><p>Rules for the form and arrangement of symbols. Syntax tells a system which operations it can do.</p></div>
+          <div class="compare"><strong>Semantics</strong><p>The meaning or content of symbols. Semantics concerns what the symbols mean or refer to.</p></div>
+        </div>
+        <h3>A simple example</h3>
+        <p>Imagine that a rulebook contains this instruction: <strong>If symbol A appears, return symbol B.</strong> The person can follow this instruction.</p>
+        <p>But the instruction does not tell the person what A and B mean. The person can do the operation without that knowledge.</p>
+        <p>The lecture also uses the word <em>fire</em>. Most people connect that word with heat, burning, and danger. Those connections concern meaning, not only the arrangement of letters.</p>
+        <div class="anchor-card"><strong>Remember the difference</strong><p>Syntax asks: “Which rule applies to these symbols?” Semantics asks: “What do these symbols mean?”</p></div>
+      </section>
+
+      <section class="chapter" id="searle">
+        <div class="section-meta"><span class="sec-num">05 / MAIN ARGUMENT</span><span class="page-ref">Source pages 6–7 and 18–20</span></div>
+        <h2>What does Searle want to show?</h2>
+        <p>Searle argues that formal symbol rules are not sufficient for understanding. This is a philosophical argument. It is not a result that all philosophers accept.</p>
+        <h3>Rebuild the argument in four steps</h3>
+        <ol>
+          <li>A computer program uses formal rules. These rules operate on symbols.</li>
+          <li>Human understanding includes semantic content. Words have meaning for the person.</li>
+          <li>Formal symbol rules alone do not give semantic content, according to Searle.</li>
+          <li>Therefore, running a program alone is not sufficient for genuine understanding.</li>
+        </ol>
+        <p>The Chinese Room gives support to step 3. The person produces suitable answers but does not know Chinese.</p>
+        <h3>What does the argument <em>not</em> prove by itself?</h3>
+        <p>It does not prove that every possible machine must lack understanding. It does not prove that the complete room system has no understanding.</p>
+        <p>Those are points that critics can examine. The lecture returns to one of them near the end.</p>
+        <div class="caution"><strong>Important distinction</strong><p>Searle's conclusion depends on his claim that syntax alone cannot produce semantics. The class discusses challenges to that claim.</p></div>
+      </section>
+
+      <section class="chapter" id="turing">
+        <div class="section-meta"><span class="sec-num">06 / A DIFFERENT TEST</span><span class="page-ref">Source pages 8–9</span></div>
+        <h2>What does the Turing Test measure?</h2>
+        <p>The instructor compares the Chinese Room with the <span class="term">Turing Test</span>. In the classroom version, a human judge communicates with hidden respondents.</p>
+        <p>One respondent can be a human. Another respondent can be a machine. The judge asks questions and reads the answers.</p>
+        <p>If the judge cannot reliably identify the machine from its answers, the machine succeeds in the behavioural test.</p>
+        <div class="two-col">
+          <div class="compare"><strong>Turing-style focus</strong><p>Examine the system's visible language behaviour. Ask whether the behaviour is like human behaviour.</p></div>
+          <div class="compare"><strong>Searle's challenge</strong><p>Even very good language behaviour might not show that the system understands meaning.</p></div>
+        </div>
+        <h3>Can both positions describe the same machine?</h3>
+        <p>Yes. A machine might give human-like answers. The Chinese Room then asks whether those answers establish understanding.</p>
+        <p>This creates a difference between <strong>good performance</strong> and <strong>an inner mental state</strong>. The test observes the first. The second remains disputed.</p>
+        <div class="simple"><span class="label">Exam distinction</span><p>Passing a behavioural test does not automatically establish consciousness, semantic understanding, or a self.</p></div>
+      </section>
+
+      <section class="chapter" id="llms">
+        <div class="section-meta"><span class="sec-num">07 / CURRENT AI</span><span class="page-ref">Source pages 9–12</span></div>
+        <h2>How does the lecture apply this to LLMs?</h2>
+        <p>A <span class="term">large language model (LLM)</span> can produce an appropriate answer to a question. The instructor asks whether this behaviour means that the model understands the question.</p>
+        <h3>The student's objection</h3>
+        <p>A student says that an LLM uses context and learned patterns to predict the next word. The lecture gives a murder-mystery example. The unfinished sentence starts with “The killer was ...”</p>
+        <p>The model uses earlier text to choose a continuation. The student argues that a good prediction is not the same as understanding.</p>
+        <h3>The instructor's reply</h3>
+        <p>The instructor asks whether human language production is completely different. People use memory, context, experience, and expectations when they speak.</p>
+        <p>People also produce fluent sentences without consciously checking each word and each grammar rule. Much of this work happens automatically.</p>
+        <p>The instructor asks a further question: If humans use learned patterns, why should pattern use alone disqualify machines from understanding?</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Position</th><th>Reason</th><th>Limit</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Student</strong></td><td>The model predicts a suitable continuation.</td><td>Prediction does not clearly prove understanding.</td></tr>
+            <tr><td><strong>Instructor</strong></td><td>Humans also use patterns and context.</td><td>Similarity does not clearly prove that machines understand.</td></tr>
+          </tbody>
+        </table></div>
+        <div class="caution"><strong>Technical caution from the notes</strong><p>An LLM is not only a store of complete sentences. It learns statistical representations. The phrase “next-word prediction” does not settle the philosophical question.</p></div>
+      </section>
+
+      <section class="chapter" id="meaning">
+        <div class="section-meta"><span class="sec-num">08 / MEANING</span><span class="page-ref">Source pages 12–14</span></div>
+        <h2>What is meaning?</h2>
+        <p>The instructor asks students to explain a familiar word, such as <em>love</em>. People answer with other words, such as care, intimacy, attachment, and relationship.</p>
+        <p>But each new word also needs an explanation. That explanation can use still more words.</p>
+        <div class="chain" aria-label="One way to explain a word">
+          <div class="step">Love</div><span class="arrow" aria-hidden="true">→</span>
+          <div class="step">Care and attachment</div><span class="arrow" aria-hidden="true">→</span>
+          <div class="step">More words and relations</div>
+        </div>
+        <p>The instructor suggests a possible idea. A word may get part of its meaning from its relations to other words and experiences.</p>
+        <h3>Two views from the discussion</h3>
+        <div class="two-col">
+          <div class="compare"><strong>Meaning is more than rules</strong><p>Understanding needs semantic content that formal symbol relations do not supply by themselves.</p></div>
+          <div class="compare"><strong>Meaning uses relations</strong><p>Understanding may develop through language use, learned connections, and relations among representations.</p></div>
+        </div>
+        <p>The lecture does not choose a final answer. It asks what extra feature, if any, turns relations between symbols into meaning.</p>
+        <div class="simple"><span class="label">Do not jump to a conclusion</span><p>Finding relations between words does not prove that a machine understands them. It also does not prove that the machine cannot understand them.</p></div>
+      </section>
+
+      <section class="chapter" id="self">
+        <div class="section-meta"><span class="sec-num">09 / SELFHOOD</span><span class="page-ref">Source pages 14–17</span></div>
+        <h2>When someone says “I,” who is that?</h2>
+        <p>A student says, “I know what I want to say.” The instructor asks: Who is this <em>I</em>?</p>
+        <p>This question moves the discussion from language to <span class="term">selfhood</span>. Selfhood concerns what makes a person an individual and a subject of experience.</p>
+        <h3>Where might the self be?</h3>
+        <p>The lecture considers several possibilities. A self might depend on the body, brain, memory, experience, or personal history. Some people propose a mind beyond the brain.</p>
+        <p>A student suggests that identity also depends on difference. Each person has a history and experiences that distinguish that person from others.</p>
+        <h3>Can an LLM have a self?</h3>
+        <p>Different LLMs can have different training data, systems, and interaction histories. They can also produce first-person statements, such as “I am fine.”</p>
+        <p>But these observations do not establish that an LLM has a conscious self. The ability to write the word <em>I</em> is not the same as subjective experience.</p>
+        <div class="anchor-card"><strong>Central distinction</strong><p>First-person language is visible output. A first-person point of view is a proposed inner state. Do not treat them as identical.</p></div>
+        <h3>What if the mind is separate from the brain?</h3>
+        <p>That idea raises more questions. What is the mind? Where is it? How does it work with the brain?</p>
+        <p>The instructor uses these questions to show that human understanding is also difficult to explain.</p>
+      </section>
+
+      <section class="chapter" id="human">
+        <div class="section-meta"><span class="sec-num">10 / HUMAN IDENTITY</span><span class="page-ref">Source pages 16–18</span></div>
+        <h2>Are humans uniquely able to understand?</h2>
+        <p><span class="term">Human exceptionalism</span> is the view that humans have special capacities. The lecture examines claims about meaning, reasoning, consciousness, and selfhood.</p>
+        <p>AI makes these claims harder to state clearly. If a machine can reproduce some human behaviour, we need to say what makes the human capacity different.</p>
+        <p>The lecture does not conclude that humans and machines are the same. It asks students to give a clear reason before they claim a fundamental difference.</p>
+        <h3>Connection with <em>The Matrix</em></h3>
+        <p>The instructor also connects this discussion to <em>The Matrix</em>. The film raises questions about experience, memory, identity, and the reality a person believes they inhabit.</p>
+        <p>The link is conceptual. Both discussions ask what makes an experiencing subject a particular self.</p>
+        <div class="simple"><span class="label">Main challenge</span><p>If a person says that only humans truly understand, the person must explain what understanding requires.</p></div>
+      </section>
+
+      <section class="chapter" id="challenges">
+        <div class="section-meta"><span class="sec-num">11 / CRITICISM AND LIMITS</span><span class="page-ref">Source pages 19–21</span></div>
+        <h2>What challenges Searle's conclusion?</h2>
+        <h3>Question 1: Who must understand Chinese?</h3>
+        <p>The person inside the Chinese Room does not know Chinese. But the room also contains rules, memory, and a complete symbol-processing process.</p>
+        <p>A critic can ask whether the relevant system is the <strong>whole room</strong>, not only the person. This is related to what philosophers call a <span class="term">systems objection</span>.</p>
+        <p>The notes say that the lecture does not fully explain this objection. We can record the question, but not a complete answer.</p>
+        <h3>Question 2: Can human meaning also use computation?</h3>
+        <p>The class has already raised this challenge. Humans learn patterns, use memories, and connect words to other words. The instructor asks why such operations could not contribute to machine meaning.</p>
+        <p>That question weakens a simple human-versus-machine contrast. It does not settle the issue.</p>
+        <h3>Question 3: What is Churchland's Luminous Room?</h3>
+        <p>Near the end, the instructor introduces <span class="term">Churchland</span> and the <span class="term">Luminous Room</span> response. The response is presented as a challenge to Searle's argument.</p>
+        <div class="caution"><strong>Important source limit</strong><p>The provided transcript ends before the instructor gives the full Luminous Room argument. These notes do not supply its steps. This document does not invent the missing steps.</p></div>
+      </section>
+
+      <section class="chapter" id="glossary">
+        <div class="section-meta"><span class="sec-num">12 / REFERENCE</span><span class="page-ref">Source pages 22–25</span></div>
+        <h2>Key terms in plain English</h2>
+        <p>Use the same term for the same concept when you revise. This helps you keep different ideas separate.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th style="width:34%">Term</th><th>Simple meaning in this lecture</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Thought experiment</strong></td><td>An imagined case that tests a concept through reasoning.</td></tr>
+            <tr><td><strong>Logical possibility</strong></td><td>A case with no internal contradiction.</td></tr>
+            <tr><td><strong>Syntax</strong></td><td>Formal rules for symbols and their arrangement.</td></tr>
+            <tr><td><strong>Semantics</strong></td><td>The meaning or content of symbols.</td></tr>
+            <tr><td><strong>Chinese Room</strong></td><td>Searle's example of correct symbol use without understanding by the person inside.</td></tr>
+            <tr><td><strong>Turing Test</strong></td><td>A behavioural test that compares a machine's responses with human responses.</td></tr>
+            <tr><td><strong>LLM</strong></td><td>A language model that learns statistical representations and produces context-dependent text.</td></tr>
+            <tr><td><strong>Selfhood</strong></td><td>The question of what makes a subject an individual self.</td></tr>
+            <tr><td><strong>Human exceptionalism</strong></td><td>The claim that some human capacities are uniquely human.</td></tr>
+            <tr><td><strong>Systems objection</strong></td><td>The question of whether the whole Chinese Room system might understand, even if the person does not.</td></tr>
+            <tr><td><strong>Luminous Room</strong></td><td>Churchland's response to Searle, introduced but not explained fully in the source.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="chapter" id="revision">
+        <div class="section-meta"><span class="sec-num">13 / REVISION</span><span class="page-ref">Source pages 26–30</span></div>
+        <h2>Put the lecture into one argument map</h2>
+        <p>Start with the main problem. Follow each stage of the class discussion.</p>
+        <div class="recap">
+          <div class="item"><span class="tick">01</span><p>A thought experiment helps us test the idea of understanding.</p></div>
+          <div class="item"><span class="tick">02</span><p>The Chinese Room separates correct language output from understanding by the person inside.</p></div>
+          <div class="item"><span class="tick">03</span><p>Syntax describes the rules. Semantics concerns meaning.</p></div>
+          <div class="item"><span class="tick">04</span><p>Searle argues that syntax alone is not sufficient for semantics.</p></div>
+          <div class="item"><span class="tick">05</span><p>The Turing Test measures language behaviour, not a hidden mental state directly.</p></div>
+          <div class="item"><span class="tick">06</span><p>LLMs raise the same problem. Human use of patterns makes the comparison harder.</p></div>
+          <div class="item"><span class="tick">07</span><p>The class asks how words gain meaning and what makes an individual self.</p></div>
+          <div class="item"><span class="tick">08</span><p>Critics challenge Searle. The source does not complete the Luminous Room response.</p></div>
+        </div>
+        <h3>Check your understanding</h3>
+        <p class="small">Try to answer each question before you open the explanation.</p>
+        <details class="review"><summary>1. Why is a thought experiment useful if nobody can build the imagined system?</summary><div class="answer"><p>It tests what follows from a clear set of conditions. It can reveal problems with an idea before physical construction is possible. The case must still be logically coherent.</p></div></details>
+        <details class="review"><summary>2. What is the main lesson of the Chinese Room?</summary><div class="answer"><p>A person can produce suitable Chinese answers by following symbol rules without understanding Chinese. Searle uses this case to challenge the view that computation alone gives understanding.</p></div></details>
+        <details class="review"><summary>3. How are syntax and semantics different?</summary><div class="answer"><p>Syntax concerns symbol form and rules. Semantics concerns meaning. A system can follow a formal rule without knowing what the symbols mean.</p></div></details>
+        <details class="review"><summary>4. Why does passing the Turing Test not settle Searle's question?</summary><div class="answer"><p>The Turing Test examines observable language behaviour. Searle asks whether that behaviour establishes semantic understanding. The two tests focus on different things.</p></div></details>
+        <details class="review"><summary>5. What does the instructor say in response to the claim that LLMs only predict words?</summary><div class="answer"><p>The instructor notes that humans also use memory, context, patterns, and expectations when they speak. This makes the difference harder to explain. It does not prove that machines understand.</p></div></details>
+        <details class="review"><summary>6. Why is the word “I” important in the last part of the lecture?</summary><div class="answer"><p>It raises the question of who understands. The instructor asks what makes a self. Producing the word “I” does not, by itself, prove subjective experience.</p></div></details>
+        <details class="review"><summary>7. What can we safely say about the Luminous Room from this PDF?</summary><div class="answer"><p>Churchland's response is introduced as a challenge to Searle. The source ends before it explains the full response. We cannot reconstruct the missing reasoning from this PDF alone.</p></div></details>
+        <h3>The final unresolved question</h3>
+        <div class="anchor-card"><strong>Lecture 14 in one sentence</strong><p>If both people and machines use learned patterns to produce language, what additional feature, if any, makes the output genuine understanding?</p></div>
+        <p class="source-note"><strong>Source and language note:</strong> This document explains <em>IntroPhilo 2026 Class Notes 14.pdf</em> (30 pages). The notes describe part of a lecture transcript and include their own accuracy cautions. This is an ASD-STE100-inspired adaptation. It uses short sentences, active voice, and consistent terms where practical. It is not a certified ASD-STE100 compliance document. Some technical philosophy terms remain unchanged because the lecture requires them. The page references point to the supplied PDF.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer><div class="footer-line">Lecture 14 Explained · Source-based study document · Introduction to Philosophy · Self-contained HTML</div></footer>
+  <script>
+    (() => {
+      const links = [...document.querySelectorAll('.toc a[href^="#"]')];
+      const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      const bar = document.getElementById('progress');
+      const print = document.getElementById('print');
+      const expand = document.getElementById('expand');
+      function update() {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (max > 0 ? Math.min(100,Math.max(0,window.scrollY/max*100)) : 100) + '%';
+        let active = sections[0];
+        for(const s of sections) { if(s.getBoundingClientRect().top < 165) active=s; }
+        links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+active.id));
+      }
+      window.addEventListener('scroll',update,{passive:true});
+      window.addEventListener('resize',update);
+      print.addEventListener('click',()=>window.print());
+      expand.addEventListener('click',()=>{
+        const ds = [...document.querySelectorAll('details.review')];
+        const open = ds.some(d=>!d.open);
+        ds.forEach(d=>d.open=open);
+        expand.textContent=open?'Hide review answers':'Show review answers';
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>
