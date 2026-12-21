@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="15 advanced conceptual questions on real-fluid properties and phase equilibrium. Fully offline, with detailed explanations and progress tracking.">
+<title>Thermodynamics Concept Challenge | 15 Reasoning MCQs</title>
+<style>
+  :root {
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    color-scheme: dark;
+    --bg: #071420; --panel: #101e2b; --panel2: #142536; --panel3: #1d3244;
+    --ink: #eef5f7; --muted: #9fb3c1; --line: #294252;
+    --accent: #8de7cc; --accentDeep: #247f78; --accentWash: rgba(141,231,204,.09);
+    --right: #8de7cc; --rightWash: rgba(141,231,204,.13);
+    --wrong: #ff8f96; --wrongWash: rgba(255,143,150,.12);
+    --shadow: 0 15px 45px rgba(0,0,0,.20);
+  }
+  body.light {
+    color-scheme: light;
+    --bg: #f6f8f8; --panel: #fff; --panel2:#eef4f4; --panel3:#e4ecec;
+    --ink:#142733; --muted:#566e78; --line:#cfdddd;
+    --accent:#08786e; --accentDeep:#107f71; --accentWash:rgba(5,125,107,.09);
+    --right:#0a7d65; --rightWash:rgba(10,125,101,.09);
+    --wrong:#c4354b; --wrongWash:rgba(196,53,75,.08);
+    --shadow:0 15px 45px rgba(7,40,49,.07);
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); line-height:1.55; }
+  body:before { content:""; position:fixed; width:850px; height:850px; left:-360px; top:-520px; border-radius:50%; background:radial-gradient(circle,rgba(0,174,146,.13),transparent 72%); pointer-events:none; z-index:-1; }
+  button, textarea { font:inherit; }
+  button { cursor:pointer; }
+  button:focus-visible, a:focus-visible, textarea:focus-visible, input:focus-visible + .radio-mark { outline:3px solid var(--accent); outline-offset:3px; }
+  .shell { max-width:1350px; margin:0 auto; padding:0 28px 54px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:15px; border-bottom:1px solid var(--line); min-height:86px; }
+  .brand { display:flex; gap:13px; align-items:center; font-size:14px; letter-spacing:.09em; font-weight:800; text-transform:uppercase; }
+  .monogram { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; font-size:17px; letter-spacing:-.08em; color:#06261f; background:var(--accent); box-shadow:0 0 0 4px var(--accentWash); }
+  .top-buttons { display:flex; flex-wrap:wrap; gap:9px; align-items:center; }
+  .button { border:1px solid var(--line); background:var(--panel2); color:var(--ink); padding:10px 15px; border-radius:11px; font-weight:700; transition:background .16s ease,transform .12s ease,border-color .16s ease; }
+  .button:hover { border-color:var(--accentDeep); transform:translateY(-1px); }
+  .button.primary { color:#052b26; background:#8de7cc; border-color:#8de7cc; }
+  .button.primary:hover { background:#b0f2df; }
+  .button.text { border-color:transparent; background:transparent; }
+  .button:disabled { cursor:default; opacity:.4; transform:none; }
+  .hero { padding:50px 0 38px; display:grid; grid-template-columns:1fr 320px; align-items:end; gap:32px; }
+  .eyebrow { display:flex; gap:9px; align-items:center; font-size:12px; letter-spacing:.19em; text-transform:uppercase; color:var(--accent); font-weight:800; margin-bottom:14px; }
+  .eyebrow:before {content:""; width:23px; height:2px; background:currentColor; }
+  h1 { margin:0 0 13px; font-size:clamp(2.35rem,5vw,4.2rem); line-height:1.05; letter-spacing:-.048em; max-width:825px; font-weight:850; }
+  .hero h1 em { color:var(--accent); font-style:normal; }
+  .hero-desc { max-width:755px; color:var(--muted); font-size:1.04rem; margin:0 0 22px; line-height:1.7; }
+  .hero-facts { border:1px solid var(--line); padding:23px 24px; border-radius:17px; background:linear-gradient(165deg,var(--panel2),var(--panel)); box-shadow:var(--shadow); }
+  .big-number { font-size:3.7rem; letter-spacing:-.05em; line-height:1; font-weight:850; color:var(--accent); margin-bottom:5px; }
+  .mini-label {text-transform:uppercase; letter-spacing:.12em; font-weight:800; font-size:11px; color:var(--muted); }
+  .stat-divider { border-top:1px solid var(--line); margin:17px 0 13px; }
+  .micro-features { display:flex; flex-wrap:wrap; gap:7px; }
+  .tag { display:inline-flex; align-items:center; gap:5px; border:1px solid var(--line); border-radius:100px; padding:4px 10px; color:var(--muted); background:var(--panel2); font-weight:700; font-size:11px; letter-spacing:.02em; }
+  .introline { font-size:14px; color:var(--muted); margin:0; }
+  .workbench { display:grid; grid-template-columns:276px minmax(0,1fr); gap:22px; align-items:start; scroll-margin-top:20px; }
+  .side { min-width:0; position:sticky; top:20px; border:1px solid var(--line); border-radius:18px; background:var(--panel); padding:22px; box-shadow:var(--shadow); }
+  .side-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  h2 { font-size:1.05rem; letter-spacing:-.01em; margin:0; }
+  .label-grey { color:var(--muted); font-size:.85rem; }
+  .progress-bar { height:9px; border-radius:999px; overflow:hidden; background:var(--panel3); margin:14px 0 18px; }
+  .progress-fill { height:100%; background:var(--accent); border-radius:999px; width:0; transition:width .18s ease; }
+  .question-grid {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin:15px 0 15px; }
+  .nav-number { min-height:40px; border:1px solid var(--line); border-radius:10px; background:var(--panel2); color:var(--muted); font-weight:800; font-size:.87rem; }
+  .nav-number:hover {color:var(--ink); border-color:var(--accent); }
+  .nav-number.answered { border-color:var(--accentDeep); color:var(--accent); background:var(--accentWash); }
+  .nav-number.correct { border-color:var(--right); color:var(--right); background:var(--rightWash); }
+  .nav-number.wrong { border-color:var(--wrong); color:var(--wrong); background:var(--wrongWash); }
+  .nav-number.current { outline:2px solid var(--accent); outline-offset:2px; }
+  .nav-label { margin-top:19px; display:flex; flex-wrap:wrap; gap:12px; font-size:11px; color:var(--muted); }
+  .dot { width:8px; height:8px; border-radius:50%; display:inline-block; background:var(--line); margin-right:4px; }
+  .dot.answered { background:var(--accent); }
+  .dot.correct { background:var(--right); }
+  .dot.wrong { background:var(--wrong); }
+  .side-callout { margin-top:21px; background:var(--panel2); border-radius:12px; border:1px solid var(--line); padding:13px; font-size:.84rem; color:var(--muted); line-height:1.65; }
+  .side-callout b { color:var(--ink); }
+  .main-column { min-width:0; display:grid; gap:18px; }
+  .card { border:1px solid var(--line); border-radius:18px; background:var(--panel); box-shadow:var(--shadow); }
+  .exam-header {display:flex; align-items:center; justify-content:space-between; padding:17px 24px; border-bottom:1px solid var(--line); gap:16px; }
+  .exam-title { font-size:13px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .exam-header b { color:var(--accent); }
+  .question-inner { padding:32px clamp(20px,3vw,42px) 29px; }
+  .question-meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:17px; }
+  .question-number { color:var(--accent); font-weight:800; letter-spacing:.07em; font-size:13px; margin-right:3px; }
+  .q-title { font-size:clamp(1.21rem,2vw,1.54rem); line-height:1.48; letter-spacing:-.021em; font-weight:770; margin:0 0 16px; }
+  .setup { background:var(--panel2); border-left:3px solid var(--accent); padding:12px 15px; color:var(--muted); font-size:.91rem; line-height:1.6; margin:0 0 21px; border-radius:0 9px 9px 0; }
+  .choice-label {font-weight:750; font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin:0 0 11px;}
+  .options { display:grid; gap:11px; }
+  .option { display:flex; align-items:flex-start; gap:12px; background:var(--panel2); border:1px solid var(--line); border-radius:13px; padding:17px 17px 16px; cursor:pointer; min-height:67px; transition:border-color .15s,background .15s,transform .15s; }
+  .option:hover { border-color:var(--accentDeep); transform:translateX(2px); }
+  .option.selected { border-color:var(--accent); background:var(--accentWash); }
+  .option.correct { border-color:var(--right); background:var(--rightWash); }
+  .option.incorrect { border-color:var(--wrong); background:var(--wrongWash); }
+  .option.locked { cursor:default; }
+  .option.locked:hover { transform:none; }
+  .option:has(input:focus-visible) { outline:3px solid var(--accent); outline-offset:3px; }
+  .option input { appearance:none; position:absolute; opacity:0; width:1px; height:1px; }
+  .option-key { flex:none; height:29px; width:29px; border-radius:9px; border:1px solid var(--line); display:grid; place-items:center; font-size:12px; font-weight:900; color:var(--muted); }
+  .option.selected .option-key { color:#052b26; background:#8de7cc; border-color:#8de7cc; }
+  .option.correct .option-key { background:var(--right); border-color:var(--right); color:#052b26; }
+  .option.incorrect .option-key { background:var(--wrong); border-color:var(--wrong); color:#340b18; }
+  .option-text { flex:1; line-height:1.65; font-size:.95rem; }
+  .option-status { font-size:11px; font-weight:850; color:var(--right); white-space:nowrap; }
+  .option.incorrect .option-status { color:var(--wrong); }
+  .notes-group { margin-top:25px; }
+  .notes-label { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:.93rem; font-weight:760; margin-bottom:9px; }
+  .notes-label small { font-weight:500; color:var(--muted); }
+  textarea { width:100%; min-height:96px; resize:vertical; background:var(--panel2); border:1px solid var(--line); border-radius:11px; padding:13px 14px; color:var(--ink); line-height:1.6; font-size:.92rem; }
+  textarea::placeholder { color:var(--muted); opacity:.8; }
+  .question-visual { border-radius:12px; padding:14px; background:var(--panel2); border:1px solid var(--line); margin:0 0 22px; }
+  .question-visual svg { display:block; width:100%; height:auto; max-height:154px; }
+  .vis-caption { font-size:.78rem; color:var(--muted); margin-top:9px; text-align:center; }
+  .actions { padding:20px clamp(20px,3vw,42px); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-top:1px solid var(--line); }
+  .action-right { display:flex; gap:9px; align-items:center; flex-wrap:wrap; }
+  .autosave { color:var(--muted); font-size:12px; }
+  .feedback {padding:20px; border-radius:13px; border:1px solid var(--line); background:var(--panel2); margin-top:22px; }
+  .feedback-head {display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap; margin-bottom:8px;}
+  .feedback h3 { font-size:1.05rem; margin:0; }
+  .feedback p { margin:7px 0 10px; font-size:.94rem; line-height:1.75; }
+  .feedback strong { color:var(--accent); }
+  .reason-list { padding:0; list-style:none; display:grid; gap:8px; margin:15px 0 0; }
+  .reason-list li { color:var(--muted); font-size:.87rem; padding:10px 12px; border:1px solid var(--line); border-radius:9px; }
+  .reason-list b { color:var(--ink); margin-right:8px; }
+  .results { padding:27px; display:none; scroll-margin-top:20px; }
+  .results.visible { display:block; }
+  .results-header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; }
+  .score-big { font-weight:900; letter-spacing:-.06em; font-size:clamp(2.8rem,6vw,4.4rem); line-height:1.1; }
+  .score-big small { font-size:1.3rem; color:var(--muted); font-weight:600; letter-spacing:0; }
+  .results h2 { font-size:1.4rem; margin:4px 0 6px; }
+  .results p { color:var(--muted); margin:0; }
+  .review-list { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .review-chip { border:1px solid var(--wrong); border-radius:999px; background:var(--wrongWash); color:var(--ink); padding:7px 10px; font-size:.81rem; font-weight:700; }
+  .review-chip:hover { opacity:.8; }
+  .results hr {border:0;border-top:1px solid var(--line); margin:21px 0;}
+  .result-actions { display:flex; flex-wrap:wrap; gap:9px; }
+  .afterword { border:1px solid var(--line); border-radius:16px; background:var(--panel); padding:22px 24px; margin-top:26px; display:grid; grid-template-columns:1fr auto; gap:20px; color:var(--muted); font-size:.85rem; }
+  .afterword strong { color:var(--ink); }
+  .afterword a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0);white-space:nowrap; border:0; }
+  sub,sup {line-height:0;}
+  @media (max-width:1060px) { .hero {grid-template-columns:1fr 260px;} .workbench{grid-template-columns:220px minmax(0,1fr);} .side{padding:17px;} }
+  @media (max-width:760px) {
+    .shell{padding:0 15px 35px;} .topbar{min-height:73px;}
+    .brand-name{display:none;} .hero{grid-template-columns:1fr; padding:38px 0 25px; gap:20px;}
+    .hero-facts{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;} .big-number{font-size:2.8rem;}
+    .stat-divider{display:none;} .workbench{grid-template-columns:minmax(0,1fr);gap:14px;}
+    .side{position:static;} .question-grid{grid-template-columns:repeat(15,minmax(36px,1fr));overflow-x:auto; margin-bottom:7px; padding:3px 2px 10px;}
+    .nav-number{min-width:36px;} .question-grid{min-width:0;max-width:100%;} .nav-label{margin-top:10px;} .side-callout{display:none;}
+    .question-inner{padding:23px 17px;} .exam-header,.actions{padding:16px 17px;} .afterword{grid-template-columns:1fr;}
+    .action-right{flex:1;justify-content:flex-end;} .autosave{display:none;}
+  }
+  @media (prefers-reduced-motion:reduce) { *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;} }
+  @media print {body{background:white;color:black;} .top-buttons,.side,.actions,.notes-group,.results,.afterword {display:none!important;} .hero{padding:15px 0 10px;} .hero-facts{display:none;} .question-inner{padding:15px;} .card{box-shadow:none;} }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><span class="monogram" aria-hidden="true">Tʀ</span><span class="brand-name">Thermo / Concept Lab</span></div>
+    <div class="top-buttons">
+      <span class="tag">Entirely offline</span>
+      <button class="button" id="themeBtn" type="button" aria-label="Switch between light and dark themes">☀ / ◐ Theme</button>
+      <button class="button text" id="resetTop" type="button">↻ Start over</button>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="pageTitle">
+    <div>
+      <div class="eyebrow">Beyond the lecture examples</div>
+      <h1 id="pageTitle">Test the reasoning.<br><em>Not the recall.</em></h1>
+      <p class="hero-desc">Fifteen demanding, single-correct questions on real-fluid behavior and phase equilibrium. Every situation is new. Some require calculation, others require you to expose a hidden assumption. None asks you to reproduce a slide's answer.</p>
+      <div class="micro-features">
+        <span class="tag">15 original scenarios</span><span class="tag">One correct answer each</span>
+        <span class="tag">Feedback only after grading</span><span class="tag">Reasoning scratchpad</span>
+      </div>
+    </div>
+    <div class="hero-facts">
+      <div><div class="big-number">15<span style="font-size:1.6rem;color:var(--muted)"> / 15</span></div><div class="mini-label">Conceptual questions</div></div>
+      <div class="stat-divider"></div>
+      <div><div class="mini-label" style="margin-bottom:6px">What gets tested</div><div style="font-weight:750;font-size:.93rem;line-height:1.55">Choosing models · Interpreting phase boundaries · Applying equilibrium + balances</div></div>
+    </div>
+  </section>
+
+  <main id="exam" class="workbench" tabindex="-1">
+    <aside class="side" aria-label="Quiz navigation">
+      <div class="side-head"><h2>Question map</h2><span class="tag" id="sideFraction">0 / 15</span></div>
+      <div class="label-grey" id="progressLabel" aria-live="polite">0 answered · 15 remaining</div>
+      <div class="progress-bar" role="progressbar" aria-label="Question completion" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div>
+      <div id="questionMap" class="question-grid" aria-label="Jump to a question"></div>
+      <div class="nav-label" id="keyLegend"><span><i class="dot"></i>Not answered</span><span><i class="dot answered"></i>Answered</span></div>
+      <div class="side-callout"><b>Exam rule:</b> select one answer per question. Your answers and optional reasoning notes are saved in this browser. You won't see the explanations until you grade the attempt.</div>
+      <button class="button primary" type="button" id="submitSidebar" style="width:100%;margin-top:18px">Grade my answers →</button>
+    </aside>
+
+    <div class="main-column">
+      <section id="resultPanel" class="results card" aria-live="polite"></section>
+      <section class="card" aria-label="Current quiz question">
+        <div class="exam-header"><div class="exam-title">The conceptual exam</div><div id="examTopCount"><b>01</b> / 15</div></div>
+        <div class="question-inner" id="questionBody"></div>
+        <div class="actions">
+          <button class="button" id="prevBtn" type="button">← Previous</button>
+          <span class="autosave" id="saveStatus">Progress saved locally</span>
+          <div class="action-right">
+            <button class="button" id="nextBtn" type="button">Next →</button>
+            <button class="button primary" id="gradeBtn" type="button">Grade attempt →</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="afterword">
+    <div><strong>Content basis:</strong> Pratyush Dayal, <em>Single-Phase and Multiphase Systems: Real-Fluid Properties and Phase Equilibrium</em> (IIT Gandhinagar, 34-slide lecture). These are newly written application problems, <strong>not</strong> the slide's numerical exercises. Hypothetical data are intentionally chosen for reasoning practice.</div>
+    <div><strong>Key distinctions:</strong><br>State ≠ phase · EOS root ≠ validated state<br>Coexistence ≠ phase amounts · P ≠ partial pressure</div>
+  </footer>
+</div>
+<script>
+'use strict';
+const BANK = [{"topic":"Property selection","skill":"Evaluate evidence","difficulty":"Hard","question":"A laboratory measured the density of an A/B gas mixture at the same temperature and pressure as your stream, but its composition is different. Your stream also has a valid ideal-gas calculation and a converged SRK calculation. Which approach is defensible?","detail":"You must recommend a molar volume for the actual stream, not merely choose the most sophisticated-looking source.","options":["Use the measured density without adjustment: experimental data always outrank an EOS.","Use the SRK answer without qualification: numerical convergence establishes physical accuracy.","Check the measurement basis, composition and phase; then select or validate a model applicable to the actual stream.","Treat the ideal-gas volume as a guaranteed upper bound; including attraction in a real-fluid model can only decrease volume."],"answer":2,"insight":"A property prediction is only as good as its state match and its applicability.","why":"The measurement is not automatically transferable because its composition differs. An EOS prediction is also not validated merely by producing a numerical root. A defensible result starts with the real stream state and evaluates which evidence or model is applicable.","rejections":["Measurements are strongest when they refer to the relevant composition, phase and conditions.","A solver can converge to an inaccurate or physically inappropriate EOS state.","","Real-fluid effects can make Z either smaller or larger than 1, so the ideal result is not a universal upper bound."]},{"topic":"Real-fluid behavior","skill":"Draw a warranted inference","difficulty":"Hard","question":"Two single-phase gases X and Y contain the same number of moles at identical absolute pressure and temperature. Their compressibility factors are Z<sub>X<\/sub> = 0.82 and Z<sub>Y<\/sub> = 1.06. Which conclusion is justified?","detail":"Assume the stated Z values apply to those states. Do not infer molecular interactions from a single measurement unless the logic supports it.","options":["X occupies 0.82/1.06 times the volume of Y; their Z values alone do not establish which is nearer to condensation.","X must be closer to its saturation boundary than Y, because Z below 1 measures how close a gas is to condensing.","The volume ratio is 1.06/0.82, because the correction factor Z moves to the denominator when the EOS is rearranged.","The two fluids must have the same molar volume since their n, P and T are identical."],"answer":0,"insight":"At fixed n, T and P, the volume ratio equals the Z ratio; Z is not a phase detector.","why":"For each gas, V = ZnRT/P. Hence V<sub>X<\/sub>/V<sub>Y<\/sub> = 0.82/1.06 ≈ 0.774. A value of Z below 1 means smaller volume than the ideal baseline at that same state; it does not prove condensation or quantify distance from the saturation boundary.","rejections":["","Z alone does not measure distance to saturation; each species has its own critical and phase-equilibrium behavior.","Rearranging Z = PV/(nRT) gives V = ZnRT/P, not nRT/(ZP).","Equal n, P and T imply equal ideal volumes, but not equal real-fluid volumes if Z differs."]},{"topic":"Virial EOS","skill":"Challenge an approximation","difficulty":"Very hard","question":"At one temperature, a truncated virial equation predicts dilute-gas data well using Z ≈ 1 + B(T)/v̄. An engineer applies it after strong compression and argues that B(T) is unchanged, so the approximation must remain just as reliable. What is the flaw?","detail":"The full expansion also contains C(T)/v̄² and higher-order terms.","options":["The virial equation is valid only at exactly Z = 1, so even its dilute prediction was meaningless.","The C(T)/v̄² contribution is only a fixed offset when temperature is constant, so it cannot become more important during compression.","The second virial coefficient must become zero whenever pressure is increased.","Compression decreases v̄, which may make the neglected higher-order terms important despite unchanged coefficients."],"answer":3,"insight":"The size of an omitted term depends on the state variables as well as its coefficient.","why":"B(T) can remain fixed at constant temperature while B/v̄, C/v̄² and further terms change dramatically as density rises. A good low-density fit does not establish truncation accuracy at high density or near phase change.","rejections":["Virial expansions are specifically useful for departures from ideal-gas behavior in suitable regimes.","At fixed temperature, C(T) may be constant, but division by the changing volume squared is not.","B depends on temperature and species, not generally on pressure in this expansion.",""]},{"topic":"Cubic EOS","skill":"Distinguish mathematical and physical solutions","difficulty":"Very hard","question":"At specified subcritical T and P, an SRK calculation gives three positive real molar-volume roots, all larger than b. A classmate chooses the middle root because it is “between the liquid and vapor predictions” and therefore seems safest. What is the strongest response?","detail":"The task is to predict a physically appropriate equilibrium state, not merely obtain any algebraic solution.","options":["Choose the middle root; any positive EOS root has equal thermodynamic stability.","Treat the small and large roots as potential liquid-like and vapor-like states, then use stability, phase information and equilibrium conditions to select a valid state.","Always choose the largest root; a cubic EOS can describe vapor but never liquid.","Choose the root whose Z is closest to 1, because the ideal-gas reference identifies the most stable candidate."],"answer":1,"insight":"An EOS can have multiple mathematical solutions without multiple stable equilibrium states.","why":"Cubic EOS models may return liquid-like, vapor-like and unstable mathematical branches. Positive volume and v̄ > b are necessary domain checks, not a phase-stability test. Root choice needs the physical phase and, near coexistence, equilibrium/stability information.","rejections":["Real, positive roots are not necessarily equally stable or physically realized.","","Cubic equations of state are routinely used for both liquid-like and vapor-like branches.","The ideal-gas reference is not a phase-stability criterion; Z near 1 need not identify the equilibrium root."]},{"topic":"Corresponding states","skill":"Assess generalization","difficulty":"Hard","question":"Two different pure fluids are prepared at exactly the same reduced temperature and reduced pressure. One student says they must have exactly the same Z and hence the same actual molar volume. Which correction is best?","detail":"Assume both states are in ranges where a generalized compressibility chart might be used.","options":["Equal reduced conditions imply the fluids have equal critical temperatures and pressures.","Equal reduced conditions force exact equality of Z, but not of molar volume.","Equal reduced conditions may imply similar Z approximately; neither exact Z nor equal actual molar volume follows without further data.","If the two fluids have similar molecular shape, equal reduced conditions guarantee equal actual molar volume even without knowing T and P."],"answer":2,"insight":"Corresponding states is an approximate correlation, not a universal identity.","why":"T<sub>r<\/sub> = T/T<sub>c<\/sub> and P<sub>r<\/sub> = P/P<sub>c<\/sub> align states relative to critical properties. A suitable chart may then estimate similar Z values, with limits for molecular differences. Even equal Z would not imply equal molar volume when the actual T and P differ.","rejections":["Different fluids generally have different critical properties.","Generalized charts are approximate, and equal Z alone does not imply equal volume at different T/P.","","Even if a correlation gave both fluids the same Z, their absolute values of T/P can differ, so their actual molar volumes need not match."]},{"topic":"Mixture correlations","skill":"Track state changes","difficulty":"Very hard","question":"A binary vapor feed is represented with Kay-type pseudocritical properties calculated from its feed mole fractions. The stream is then cooled until some of component A condenses, leaving a vapor richer in B. The engineer continues using the original pseudocritical pair to estimate properties of the remaining vapor. What is the key objection?","detail":"Assume a Kay-type method is otherwise applicable to the remaining vapor phase.","options":["The overall feed composition has not changed, so the original pseudocritical properties are unchanged for every phase.","The vapor composition has changed; pseudocritical values for that vapor should be reconsidered, and they are correlation constructs rather than the physical critical point.","The new pseudocritical pair should be calculated from the liquid composition, because the condensed phase controls the properties of the remaining vapor.","Once a liquid appears, the remaining vapor necessarily behaves ideally."],"answer":1,"insight":"Pseudocritical properties are composition-dependent and phase-specific in their use.","why":"Kay-type averages use the composition of the mixture whose properties are being estimated. During condensation, the gas-phase mole fractions need not remain equal to the overall feed fractions. Moreover, these averages are not necessarily the actual critical coordinates of a multicomponent mixture.","rejections":["Overall feed composition and instantaneous vapor-phase composition are different quantities after phase separation.","","A vapor-property estimate requires the appropriate vapor composition, not the equilibrium liquid composition.","A phase split does not remove molecular nonideality."]},{"topic":"Criticality","skill":"Diagnose a false phase argument","difficulty":"Hard","question":"A pure fluid is maintained at T = 1.04 T<sub>c<\/sub>. Its pressure is increased isothermally from 0.3 P<sub>c<\/sub> to 2 P<sub>c<\/sub>. A student expects a flat liquid-vapor coexistence plateau when the pressure passes P<sub>c<\/sub>. What is correct?","detail":"Treat the process as equilibrium compression of a pure substance.","options":["A plateau appears exactly at P = P<sub>c<\/sub>, because P<sub>c<\/sub> is the condensation pressure at every T.","The coexistence plateau still exists above T<sub>c<\/sub>, but its pressure must be located by extrapolating the subcritical saturation curve.","Passing P<sub>c<\/sub> forces the appearance of a second, liquid phase even at supercritical temperature.","No ordinary liquid-vapor coexistence plateau occurs because T > T<sub>c<\/sub>; the fluid can become denser continuously."],"answer":3,"insight":"Critical pressure is a coordinate of the critical point, not a universal condensation threshold.","why":"The liquid-vapor coexistence line ends at (T<sub>c<\/sub>, P<sub>c<\/sub>). Above T<sub>c<\/sub>, isothermal compression cannot cross that ordinary first-order phase boundary. At T > T<sub>c<\/sub> and P > P<sub>c<\/sub>, the state is supercritical, but becoming very dense does not introduce a separate equilibrium liquid phase.","rejections":["Below T<sub>c<\/sub>, saturation pressure varies with T and generally is not P<sub>c<\/sub>. Above T<sub>c<\/sub> the plateau is absent.","The ordinary liquid-vapor coexistence curve terminates at T<sub>c<\/sub>; extrapolating it does not create a physical two-phase plateau.","Pressure exceeding P<sub>c<\/sub> alone cannot restore coexistence above T<sub>c<\/sub>.",""]},{"topic":"Pure-fluid coexistence","skill":"Separate intensive and extensive information","difficulty":"Very hard","question":"A piston-cylinder contains pure liquid and vapor at equilibrium. Heat is added while the piston maintains constant pressure, and both phases remain present. Pressure and temperature do not change, but the total volume increases. A student claims this violates Gibbs phase rule because F = 1. Which explanation resolves the apparent contradiction?","detail":"Neglect pressure losses; assume the system remains at equilibrium throughout the two-phase portion.","options":["F counts independent intensive equilibrium variables. Heat can change the liquid/vapor amounts and total volume without adding another intensive degree of freedom.","With P specified, F = 1 leaves no intensive freedom, so the temperature must rise whenever energy enters.","If T stays constant, conservation requires the volume to remain fixed.","The phase rule should be recalculated as F = 2 once boiling starts, because vaporization creates a new variable: quality."],"answer":0,"insight":"The phase rule does not determine phase amounts, quality or extensive volume.","why":"For one component and two phases, F = 2 + 1 − 2 = 1. On the saturation curve, choosing pressure fixes temperature, but it does not fix the extensive split between liquid and vapor. During boiling at constant P, added energy changes quality and total volume while T and P stay at saturation.","rejections":["","Along two-phase equilibrium, temperature is tied to saturation pressure; added energy can instead change phase amounts.","Volume can change by conversion of dense liquid into much less dense vapor.","Quality is not an additional independent intensive equilibrium variable, and C = 1, Π = 2 remain unchanged."]},{"topic":"Partial pressure and phase","skill":"Distinguish pure and mixed states","difficulty":"Very hard","question":"At a certain temperature, pure water has saturation pressure 0.60 bar. Compare (I) pure water at 2.0 bar and (II) an ideal nitrogen–water-vapor gas mixture at total pressure 2.0 bar with water vapor mole fraction 0.20. Which classification is justified?","detail":"Assume nitrogen remains noncondensable, and any liquid phase in case II would be essentially pure water.","options":["Both must be liquid because the total pressure is above 0.60 bar.","I is compressed liquid; II is unsaturated gas because the water partial pressure is only 0.40 bar.","II is at the dew point because the total pressure exceeds p<sub>sat<\/sub>; I is compressed liquid.","I must be two-phase, but II must be liquid because nitrogen adds pressure."],"answer":1,"insight":"Compare pure-fluid total pressure with saturation pressure, but compare a condensable vapor’s partial pressure with its saturation pressure in a carrier gas.","why":"For pure water, P = 2.0 bar > P<sub>sat<\/sub>(T) = 0.60 bar: compressed/subcooled liquid is the stable state. For the gas mixture, p<sub>w<\/sub> = y<sub>w<\/sub>P = 0.20 × 2.0 = 0.40 bar < 0.60 bar, so the water vapor is unsaturated. Total pressure includes nitrogen and is not the relevant comparison for water condensation.","rejections":["Case II includes a noncondensable carrier; only water’s partial pressure controls onset.","","Case II is unsaturated because the water partial pressure, not total pressure, must equal saturation pressure at dew onset.","Pure water above its saturation pressure at this T is not on the liquid-vapor coexistence curve."]},{"topic":"Dew-point logic","skill":"Track valid assumptions","difficulty":"Very hard","question":"An ideal condensable A is mixed with an inert gas. The mixture is cooled at constant total pressure. Before the first drop appears, the engineer uses p<sub>A<\/sub> = y<sub>A<\/sub>P with constant y<sub>A<\/sub>. The engineer then keeps the same y<sub>A<\/sub> in every calculation <em>after<\/em> liquid A begins forming. What should happen instead?","detail":"The gas and essentially pure liquid A maintain phase equilibrium after dew onset; the carrier does not condense or dissolve appreciably.","options":["After onset, p<sub>A<\/sub> must stay at its original value because total P is constant.","After onset, p<sub>A<\/sub> must increase because the carrier is displaced by liquid.","After onset, equilibrium requires p<sub>A<\/sub> = p<sub>A<\/sub><sup>*<\/sup>(T); as T falls, y<sub>A<\/sub> decreases, and a material balance is needed for condensate amount.","After onset, y<sub>A<\/sub> must rise because colder vapor is closer to saturation."],"answer":2,"insight":"A pre-dew constant-composition statement is not a post-dew equilibrium relation.","why":"Before condensation, no species leaves the vapor mixture, so at constant total pressure its composition and p<sub>A<\/sub> stay fixed. Once liquid forms, the vapor adjusts toward p<sub>A<\/sub> = p<sub>A<\/sub><sup>*<\/sup>(T). Saturation pressure decreases with cooling, so y<sub>A<\/sub> = p<sub>A<\/sub><sup>*<\/sup>/P decreases. Equilibrium alone cannot give condensate amount.","rejections":["Constant total pressure does not force each component’s partial pressure to be constant when composition changes.","Condensation removes A from the vapor; the asserted increase is opposite to the equilibrium trend.","","At fixed P, colder saturated vapor has lower condensable mole fraction for this model."]},{"topic":"Compression and dew onset","skill":"Solve a changing-composition equilibrium","difficulty":"Very hard","question":"A closed piston contains vapor A and an inert gas at constant T. Initially y<sub>A<\/sub> = 0.12 and P = 2.0 bar. At this T, the pure-liquid saturation pressure of A is 0.36 bar. The mixture is compressed isothermally to 4.0 bar and allowed to reach equilibrium. Which statement is correct?","detail":"Assume ideal-gas partial pressures, no dissolution of carrier gas, and that sufficient A is present to form some liquid.","options":["Condensation starts at total pressure 0.36 bar; the remaining gas reaches y<sub>A<\/sub> = 0.09 at 4.0 bar.","No liquid can appear when temperature stays constant because p<sub>A<\/sub><sup>*<\/sup>(T) is fixed during compression.","The dew pressure is 3.0 bar, but the vapor still has y<sub>A<\/sub> = 0.12 at 4.0 bar.","The first liquid appears at 3.0 bar; at 4.0 bar the equilibrium vapor has y<sub>A<\/sub> = 0.09."],"answer":3,"insight":"Increasing total pressure at fixed vapor composition increases the condensable’s partial pressure, until condensation changes the composition.","why":"Before onset, p<sub>A<\/sub> = 0.12 P. Set 0.12 P<sub>dew<\/sub> = 0.36 bar, giving P<sub>dew<\/sub> = 3.0 bar. At 4.0 bar with liquid A present, p<sub>A<\/sub> = p<sub>A<\/sub><sup>*<\/sup> = 0.36 bar, so y<sub>A,vapor<\/sub> = 0.36/4.0 = 0.09. The original 0.12 does not survive condensation.","rejections":["0.36 bar is the saturation partial pressure of A. Initially it takes P = 0.36/0.12 = 3.0 bar total to reach it.","The equilibrium p<sub>A<\/sub><sup>*<\/sup> is fixed at this temperature, but actual p<sub>A<\/sub> = y<sub>A<\/sub>P rises before dew onset.","Keeping y<sub>A<\/sub> = 0.12 after dew onset would give p<sub>A<\/sub> = 0.48 bar, inconsistent with equilibrium at this T.",""]},{"topic":"Binary VLE and balances","skill":"Apply a tie-line material balance","difficulty":"Very hard","question":"At fixed pressure, a binary liquid-vapor equilibrium tie line gives x<sub>A<\/sub> = 0.25 in the liquid and y<sub>A<\/sub> = 0.75 in the vapor. A feed with overall composition z<sub>A<\/sub> = 0.40 separates into just these two phases. What fraction of the total moles is vapor?","detail":"Assume no reaction or loss of material, and use mole fractions on a common basis.","options":["0.40, because overall mole fraction is the vapor fraction.","0.30, because the overall component balance is z<sub>A<\/sub> = (1−β)x<sub>A<\/sub> + βy<sub>A<\/sub>.","0.70, because the vapor is richer in A than the liquid.","It cannot be calculated without specifying the numerical temperature and pressure, even though a tie line and overall composition have been supplied."],"answer":1,"insight":"A tie line gives compositions; feed composition plus conservation gives phase fractions.","why":"Let β be vapor moles divided by total moles. The A balance is 0.40 = (1−β)(0.25) + β(0.75), so 0.15 = 0.50β and β = 0.30. Tie-line endpoints alone cannot give β; the overall composition makes the calculation possible.","rejections":["z<sub>A<\/sub> is composition of A in the total feed, not the amount of vapor.","","The richer phase’s composition does not directly determine how much of that phase exists.","The supplied tie line already specifies the coexisting compositions; a total component balance then determines the relative phase amounts."],"visual":"lever"},{"topic":"Binary VLE diagrams","skill":"Reason about path direction","difficulty":"Very hard","question":"On a conventional binary P–x–y diagram at fixed temperature, a sample initially exists as one liquid phase at high pressure. It is depressurized slowly at constant temperature while its overall composition stays fixed. What happens first when it reaches the two-phase region?","detail":"Use the usual bubble/dew ordering from the lecture. Assume a non-azeotropic mixture in its usual two-phase regime.","options":["It crosses the higher-pressure bubble boundary; the first infinitesimal vapor appears.","It crosses the lower-pressure dew boundary first, because “dew” must be the onset of the newly appearing vapor.","It crosses the bubble-pressure curve, but the first vapor must have the feed composition because the overall composition is constant.","At fixed overall composition, only temperature can cause a phase transition; isothermal depressurization cannot change the number of phases."],"answer":0,"insight":"At fixed T, a P–x–y diagram has bubble pressure above dew pressure; pressure decrease from liquid first creates vapor.","why":"A high-pressure single liquid, when depressurized isothermally, reaches the upper bubble-pressure curve first. That is the onset of vapor formation. Further pressure decrease moves through the liquid + vapor region toward the lower dew-pressure boundary where the last drop of liquid disappears. In a T–x–y plot at fixed pressure, the vertical order reverses.","rejections":["","A dew boundary marks first liquid when moving from the vapor side, not first vapor when moving from the liquid side.","The first vapor generally differs in composition from the original liquid/feed, even though the overall composition is fixed.","A P–x–y diagram explicitly describes pressure-dependent coexistence at a fixed temperature."],"visual":"pxy"},{"topic":"Gibbs phase rule","skill":"Separate equilibrium freedom from phase splits","difficulty":"Very hard","question":"A nonreacting binary A/B system has one liquid and one vapor phase in equilibrium. Thus F = 2 + C − Π = 2. An engineer specifies an admissible equilibrium temperature and pressure and then asserts: “F is now zero, so liquid and vapor must each contain exactly half the total moles.” What is wrong?","detail":"Consider a normal, nondegenerate VLE state with known thermodynamic equilibrium relations.","options":["This is valid if the two equilibrium phase compositions are fixed, because fixed endpoints also fix their relative quantities.","The phase rule must use C = 1 because both phases contain the same two chemicals.","Fixing T and P can determine the coexisting phase compositions, but equilibrium degrees of freedom do not fix their relative amounts.","The lever rule supplies the amounts automatically from T and P even without an overall composition."],"answer":2,"insight":"Phase-rule F counts intensive freedom only; phase fractions require overall composition and conservation.","why":"Here C = 2 and Π = 2, so F = 2. Two compatible independent intensive specifications can fix the coexistence state and phase compositions. They do not specify the overall feed composition or material inventory. Phase amounts follow separate balances, and a chosen T/P pair must actually permit coexistence.","rejections":["Coexisting phase compositions alone do not fix how far the overall state lies between them.","There are two chemical components even though both phases contain both components.","","The lever rule needs the overall composition, not only the equilibrium endpoints set by T and P."]},{"topic":"Other equilibria","skill":"Match information to physical question","difficulty":"Very hard","question":"Three engineers examine systems at fixed T: (i) liquid solution in contact with excess undissolved crystal, (ii) a ternary liquid mixture splitting into two liquid layers, and (iii) gas uptake on a porous solid. Which statement correctly distinguishes what equilibrium data provide?","detail":"No overall inventories or feed-balance information have been given.","options":["Solubility gives the dissolved equilibrium composition, but also gives the remaining crystal mass even without initial solute inventory; ternary tie lines give only phase compositions.","If equilibrium is established, equations of state for each phase are sufficient; composition-dependent solubility, liquid–liquid and adsorption information is redundant.","Ternary phase fractions can be found from tie-line endpoints without knowing overall feed composition; adsorption loading still needs an adsorbent amount to become an absolute uptake.","Solubility specifies an equilibrium dissolved composition; a tie line links coexisting liquid compositions; an adsorption isotherm links surface loading to pressure or concentration. Amounts still need appropriate balances or inventory bases."],"answer":3,"insight":"Different equilibrium datasets constrain different states; equilibrium information does not replace conservation.","why":"Solubility states a saturation composition for the dissolved phase and solid identity. Ternary liquid–liquid tie lines give compositions of two compatible layers, not their amounts without an overall record. An adsorption isotherm gives equilibrium surface loading per stated basis, which is distinct from absorption into bulk material. Absolute amounts require phase and inventory information.","rejections":["A solubility limit does not say how much solid was supplied. Any undissolved solid amount requires a material balance.","Single-phase property EOS information does not by itself supply the compatible states for these different equilibrium processes.","A tie line gives compatible phase compositions but not their fractions without an overall composition. Loading is per stated sorbent basis, not automatically total uptake.",""]}];
+const N = BANK.length;
+const STORE_KEY = 'dayal-15-deep-concept-mcq-v1';
+const THEME_KEY = 'dayal-15-theme-v1';
+const LETTERS = ['A','B','C','D'];
+const $ = id => document.getElementById(id);
+const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+const blank = () => ({index:0,answers:Array(N).fill(null),notes:Array(N).fill(''),submitted:false});
+function readState() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(STORE_KEY));
+    if (parsed && Array.isArray(parsed.answers) && parsed.answers.length === N && Array.isArray(parsed.notes) && parsed.notes.length === N) {
+      return {
+        index: Number.isInteger(parsed.index)? Math.max(0,Math.min(N-1,parsed.index)) : 0,
+        answers:parsed.answers.map(v=>Number.isInteger(v)&&v>=0&&v<4?v:null),
+        notes:parsed.notes.map(v=>typeof v==='string'?v.slice(0,2500):''),
+        submitted:!!parsed.submitted
+      };
+    }
+  } catch(e) { /* Safari private mode or corrupt state: keep running */ }
+  return blank();
+}
+let state=readState();
+function persist(){ try {localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){} }
+function answered(){return state.answers.filter(x=>x!==null).length;}
+function correctCount(){return state.answers.reduce((s,a,i)=>s+(a===BANK[i].answer?1:0),0);}
+function goTo(i,scroll=false){
+  state.index=Math.max(0,Math.min(N-1,i));persist();render();
+  if(scroll)$('exam').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function reset(){
+  if(!window.confirm('Erase all selected answers and reasoning notes and start a new attempt?'))return;
+  state=blank();persist();render();$('exam').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function grade(){
+  if(state.submitted){$('resultPanel').scrollIntoView({behavior:'smooth',block:'start'});return;}
+  const missing=N-answered();
+  if(missing>0 && !window.confirm(`There ${missing===1?'is':'are'} ${missing} unanswered question${missing===1?'':'s'}. Unanswered questions will count as incorrect. Grade anyway?`))return;
+  state.submitted=true;persist();render();$('resultPanel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function visual(kind){
+  if(kind==='lever')return `<figure class="question-visual" aria-label="Composition axis and equilibrium tie-line endpoints">
+    <svg viewBox="0 0 680 110" role="img" aria-labelledby="leverTitle"><title id="leverTitle">Liquid x A 0.25, overall z A 0.40, vapor y A 0.75, all on one composition axis</title>
+      <line x1="62" y1="65" x2="621" y2="65" stroke="var(--muted)" stroke-width="2"/><path d="M62 65v-6 M621 65v-6" stroke="var(--muted)" stroke-width="2"/>
+      <line x1="202" y1="65" x2="482" y2="65" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="202" cy="65" r="7" fill="var(--accent)"/><circle cx="286" cy="65" r="7" fill="#ffbf83"/><circle cx="482" cy="65" r="7" fill="var(--accent)"/>
+      <g fill="var(--ink)" font-family="sans-serif" font-size="16" text-anchor="middle"><text x="202" y="39">xₐ = .25</text><text x="286" y="95">zₐ = .40</text><text x="482" y="39">yₐ = .75</text></g>
+      <g fill="var(--muted)" font-size="12" text-anchor="middle"><text x="62" y="86">0</text><text x="621" y="86">1</text></g>
+    </svg>
+    <figcaption class="vis-caption">The overall composition lies between the coexisting liquid and vapor compositions. The phase split still requires a balance.</figcaption>
+  </figure>`;
+  if(kind==='pxy')return `<figure class="question-visual" aria-label="Qualitative fixed-temperature pressure-composition diagram">
+    <svg viewBox="0 0 680 205" role="img" aria-labelledby="pxyTitle"><title id="pxyTitle">A schematic pressure composition diagram with higher bubble curve and lower dew curve</title>
+      <path d="M70 17v155h557" stroke="var(--muted)" stroke-width="2" fill="none"/><path d="M70 17l-5 10m5-10 5 10M627 172l-9-5m9 5-9 5" stroke="var(--muted)" stroke-width="2" fill="none"/>
+      <path d="M90 143 C230 45 460 49 602 37" stroke="#50c8a8" stroke-width="4" fill="none"/>
+      <path d="M90 143 C221 168 446 118 602 37" stroke="#eac084" stroke-width="4" fill="none"/>
+      <g font-size="15" fill="var(--ink)"><text x="29" y="24">P</text><text x="520" y="199">xₐ / yₐ</text><text x="242" y="46">Liquid</text><text x="318" y="100">Liquid + vapor</text><text x="230" y="158">Vapor</text><text x="510" y="24" fill="#50c8a8">Bubble</text><text x="480" y="142" fill="#eac084">Dew</text></g>
+    </svg>
+    <figcaption class="vis-caption">Qualitative P–x–y schematic at fixed T. Curves and labels illustrate orientation, not measured values.</figcaption>
+  </figure>`;
+  return '';
+}
+function renderMap(){
+  const done=answered();const p=done/N*100;
+  $('sideFraction').textContent=`${done} / ${N}`;
+  $('progressLabel').textContent=state.submitted?`${correctCount()} correct · ${N-correctCount()} incorrect or skipped`:`${done} answered · ${N-done} remaining`;
+  $('progressFill').style.width=p+'%';$('progressTrack').setAttribute('aria-valuenow',done);
+  $('keyLegend').innerHTML=state.submitted?'<span><i class="dot correct"></i>Correct</span><span><i class="dot wrong"></i>Wrong / skipped</span>':'<span><i class="dot"></i>Not answered</span><span><i class="dot answered"></i>Answered</span>';
+  $('questionMap').innerHTML=BANK.map((q,i)=>{
+    let cl='nav-number';if(state.answers[i]!==null)cl+=' answered';
+    if(state.submitted)cl+=state.answers[i]===q.answer?' correct':' wrong';
+    if(i===state.index)cl+=' current';
+    return `<button type="button" class="${cl}" data-index="${i}" aria-current="${i===state.index?'step':'false'}" aria-label="Question ${i+1}, ${state.submitted?(state.answers[i]===q.answer?'correct':'incorrect'):(state.answers[i]===null?'not answered':'answered')}">${String(i+1).padStart(2,'0')}</button>`;
+  }).join('');
+  $('questionMap').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>goTo(+btn.dataset.index,true)));
+  $('submitSidebar').textContent=state.submitted?'View my score ↗':'Grade my answers →';
+}
+function renderQuestion(){
+  const i=state.index,q=BANK[i],sel=state.answers[i];
+  $('examTopCount').innerHTML=`<b>${String(i+1).padStart(2,'0')}</b> / ${N}`;
+  const opts=q.options.map((opt,k)=>{
+    const picked=sel===k;
+    let cls='option';if(picked)cls+=' selected';
+    if(state.submitted){cls+=' locked'; if(k===q.answer)cls+=' correct';else if(picked)cls+=' incorrect';}
+    const status=state.submitted?(k===q.answer?'<span class="option-status">CORRECT</span>':picked?'<span class="option-status">YOUR CHOICE</span>':''):'';
+    return `<label class="${cls}"><input type="radio" name="quizAnswer" value="${k}" ${picked?'checked':''} ${state.submitted?'disabled':''} aria-label="Option ${LETTERS[k]}">
+        <span class="option-key" aria-hidden="true">${LETTERS[k]}</span><span class="option-text">${opt}</span>${status}</label>`;
+  }).join('');
+  const explanation=state.submitted?`<section class="feedback" aria-label="Answer explanation">
+    <div class="feedback-head"><h3 style="color:${sel===q.answer?'var(--right)':'var(--wrong)'}">${sel===q.answer?'✓ Correct reasoning':sel===null?'○ Not answered':'✕ Revisit this assumption'}</h3><span class="tag">Correct answer: ${LETTERS[q.answer]}</span></div>
+    <p><strong>Core principle:</strong> ${q.insight}</p><p>${q.why}</p>
+    <div class="choice-label" style="margin-top:19px">Why the distractors fail</div>
+    <ul class="reason-list">${q.rejections.map((reason,k)=>reason?`<li><b>${LETTERS[k]}</b>${reason}</li>`:'').join('')}</ul>
+  </section>`:'';
+  $('questionBody').innerHTML=`
+      <div class="question-meta"><span class="question-number">QUESTION ${String(i+1).padStart(2,'0')}</span>
+        <span class="tag">${escapeHTML(q.topic)}</span><span class="tag">${escapeHTML(q.skill)}</span><span class="tag">${q.difficulty}</span></div>
+      <h2 class="q-title">${q.question}</h2>
+      <p class="setup"><strong style="color:var(--ink)">State / assumption:</strong> ${q.detail}</p>
+      ${visual(q.visual)}
+      <div class="choice-label">Choose the one most defensible answer</div>
+      <div role="radiogroup" aria-label="Answer to question ${i+1}" class="options">${opts}</div>
+      <div class="notes-group"><label class="notes-label" for="reasoningNote">Your reasoning <small>Optional · Private to this browser</small></label>
+      <textarea id="reasoningNote" maxlength="2500" placeholder="Why is your chosen option defensible? What hidden assumptions do the others make?" ${state.submitted?'readonly':''}>${escapeHTML(state.notes[i])}</textarea></div>
+      ${explanation}`;
+  if(!state.submitted)$('questionBody').querySelectorAll('input[name=quizAnswer]').forEach(el=>el.addEventListener('change',e=>{
+    state.answers[i]=Number(e.target.value);persist();render();
+  }));
+  $('reasoningNote').addEventListener('input',e=>{state.notes[i]=e.target.value;persist();});
+  $('prevBtn').disabled=i===0;
+  $('nextBtn').disabled=i===N-1;
+  $('gradeBtn').textContent=state.submitted?'View score ↑':'Grade attempt →';
+}
+function renderResults(){
+  const el=$('resultPanel');
+  if(!state.submitted){el.classList.remove('visible');el.innerHTML='';return;}
+  const score=correctCount(),pct=Math.round(100*score/N);
+  const missed=BANK.map((q,i)=>state.answers[i]===q.answer?null:{i,topic:q.topic}).filter(Boolean);
+  const headline=score===15?'Complete conceptual command':score>=12?'Strong reasoning, with specific gaps':score>=9?'Good foundation; revisit the weak links':'Important conceptual gaps to rebuild';
+  const note=score===15?'Your reasoning held up across every new scenario. Try explaining each answer without looking at the choices.':
+     score>=12?'The missed questions are worth more than the score. Read why each distractor fails.':
+     score>=9?'Several distinctions remain fragile. Review the core principles before trying again.':
+     'Work through the missed items carefully. Focus on what information equilibrium supplies versus what balances supply.';
+  el.classList.add('visible');
+  el.innerHTML=`<div class="results-header"><div>
+    <div class="eyebrow" style="margin-bottom:8px">Attempt graded · no negative marking</div>
+    <div class="score-big">${score} <small>/ ${N} correct · ${pct}%</small></div>
+    <h2>${headline}</h2><p>${note}</p>
+  </div><div class="tag" style="font-size:13px;padding:10px 13px">${N-score} to review</div></div>
+  <div class="progress-bar" style="margin-top:22px;margin-bottom:10px;height:12px"><div class="progress-fill" style="width:${pct}%"></div></div>
+  <hr>
+  <h2 style="font-size:1rem">${missed.length?'Go directly to misconceptions':'Review complete'}</h2>
+  ${missed.length?`<div class="review-list">${missed.map(m=>`<button class="review-chip" data-review="${m.i}" type="button">Q${m.i+1} · ${escapeHTML(m.topic)}</button>`).join('')}</div>`:'<p>All questions are correct. You can still review the detailed rationales below each question.</p>'}
+  <hr><div class="result-actions"><button type="button" class="button primary" id="reviewAll">Review questions →</button><button type="button" class="button" id="retryQuiz">↻ New attempt</button></div>`;
+  el.querySelectorAll('[data-review]').forEach(btn=>btn.addEventListener('click',()=>goTo(+btn.dataset.review,true)));
+  $('reviewAll').addEventListener('click',()=>goTo(missed.length?missed[0].i:0,true));
+  $('retryQuiz').addEventListener('click',reset);
+}
+function render(){ renderMap();renderQuestion();renderResults(); }
+$('prevBtn').addEventListener('click',()=>goTo(state.index-1));
+$('nextBtn').addEventListener('click',()=>goTo(state.index+1));
+$('gradeBtn').addEventListener('click',grade);
+$('submitSidebar').addEventListener('click',grade);
+$('resetTop').addEventListener('click',reset);
+$('themeBtn').addEventListener('click',()=>{
+  document.body.classList.toggle('light');
+  try{localStorage.setItem(THEME_KEY,document.body.classList.contains('light')?'light':'dark')}catch(e){}
+});
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||['INPUT','TEXTAREA','BUTTON'].includes(document.activeElement?.tagName))return;
+  const key=Number(e.key);
+  if(!state.submitted && key>=1&&key<=4){state.answers[state.index]=key-1;persist();render();}
+  else if(e.key==='ArrowRight'&&state.index<N-1){e.preventDefault();goTo(state.index+1);}
+  else if(e.key==='ArrowLeft'&&state.index>0){e.preventDefault();goTo(state.index-1);}
+});
+try{if(localStorage.getItem(THEME_KEY)==='light')document.body.classList.add('light');}catch(e){}
+render();
+</script>
+</body>
+</html>

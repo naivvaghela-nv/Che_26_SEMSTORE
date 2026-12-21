@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Water Phase Diagram Explorer</title>
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --card: #1f2937;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --border: #334155;
+    }
+    body.light {
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --card: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #7c3aed;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--bg), #020617);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    body.light {
+      background: linear-gradient(180deg, #eef2ff, var(--bg));
+    }
+    .wrap {
+      width: min(1300px, 96vw);
+      margin: 0 auto;
+      padding: 24px 0 40px;
+    }
+    header {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(1.8rem, 2.5vw, 2.6rem); }
+    h2 { margin: 0 0 10px; font-size: 1.35rem; }
+    h3 { margin: 10px 0 8px; font-size: 1.05rem; }
+    p, li { color: var(--text); }
+    .muted { color: var(--muted); }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+    }
+    .pill-row, .controls {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    }
+    .pill, button, input[type="range"] {
+      accent-color: var(--accent);
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+    button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button.secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.14);
+    }
+    .span-12 { grid-column: span 12; }
+    .span-8 { grid-column: span 8; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    .span-3 { grid-column: span 3; }
+    .plot { width: 100%; height: 460px; }
+    .plot.short { height: 390px; }
+    .control-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    label { font-weight: 600; }
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .kpi .value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+    summary { cursor: pointer; font-weight: 700; }
+    .footer-note {
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+    code { color: #fca5a5; }
+    @media (max-width: 960px) {
+      .span-8, .span-6, .span-4, .span-3 { grid-column: span 12; }
+      .plot { height: 390px; }
+      .plot.short { height: 340px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Interactive Water Phase Diagram Explorer</h1>
+      <p class="muted">
+        This page shows an educational <strong>3D phase-surface view of water</strong> and several other important diagrams:
+        <strong>P-T</strong>, <strong>T-v</strong>, <strong>P-v</strong>, and a <strong>constant-pressure heating path</strong>.
+        The shapes are physically informed but simplified, so use them to understand the concepts, not to replace steam tables.
+      </p>
+      <div class="toolbar">
+        <div class="pill-row">
+          <span class="pill">Critical point included</span>
+          <span class="pill">Two-phase dome shown</span>
+          <span class="pill">Log volume scaling where needed</span>
+        </div>
+        <div class="controls">
+          <button id="themeBtn">Toggle light / dark</button>
+          <button class="secondary" id="reset3d">Reset 3D view</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card span-12">
+        <h2>1) 3D Water Phase Surface (T-v-P)</h2>
+        <p class="muted">The blue surface is the <strong>liquid-vapor coexistence dome</strong>. The left edge is the saturated-liquid line. The right edge is the saturated-vapor line. The red point is the critical point. The y-axis uses <strong>log10(specific volume)</strong> so the dome fits on one chart.</p>
+        <div id="plot3d" class="plot"></div>
+      </section>
+
+      <section class="card span-6">
+        <h2>2) Pressure-Temperature (P-T) phase map</h2>
+        <p class="muted">This diagram shows the liquid-vapor curve with a stylized solid region. It marks the triple point and the critical point. The solid-liquid line slopes to the left for water.</p>
+        <div id="ptPlot" class="plot short"></div>
+      </section>
+
+      <section class="card span-6">
+        <h2>3) Temperature-Specific Volume (T-v) saturation dome</h2>
+        <p class="muted">This is the dome most students use to understand subcooled liquid, wet region, and superheated vapor.</p>
+        <div id="tvPlot" class="plot short"></div>
+      </section>
+
+      <section class="card span-6">
+        <h2>4) Pressure-Specific Volume (P-v) saturation dome</h2>
+        <p class="muted">This plot uses logarithmic axes. It is useful for compression and expansion ideas.</p>
+        <div id="pvPlot" class="plot short"></div>
+      </section>
+
+      <section class="card span-6">
+        <h2>5) Constant-pressure heating path</h2>
+        <p class="muted">Move the pressure slider. The plot shows heating from compressed liquid to saturated liquid, then through the two-phase region, and then into the superheated region.</p>
+        <div class="control-block">
+          <div class="label-row">
+            <label for="pSlider">Pressure for heating path</label>
+            <strong id="pLabel">1.00 bar</strong>
+          </div>
+          <input id="pSlider" type="range" min="0.1" max="100" step="0.1" value="1.0" style="width:100%;">
+          <div class="kpis">
+            <div class="kpi"><div class="muted">Estimated saturation temperature</div><div class="value" id="tsatValue">100.0 °C</div></div>
+            <div class="kpi"><div class="muted">Saturated liquid volume</div><div class="value" id="vfValue">0.0010 m³/kg</div></div>
+            <div class="kpi"><div class="muted">Saturated vapor volume</div><div class="value" id="vgValue">1.694 m³/kg</div></div>
+            <div class="kpi"><div class="muted">Phase-rule reminder</div><div class="value">F = 1 on pure LV coexistence</div></div>
+          </div>
+        </div>
+        <div id="heatingPlot" class="plot short"></div>
+      </section>
+
+      <section class="card span-4">
+        <h2>Important ideas</h2>
+        <ul>
+          <li><strong>Triple point:</strong> solid, liquid, and vapor coexist.</li>
+          <li><strong>Critical point:</strong> the liquid-vapor boundary ends here.</li>
+          <li><strong>Inside the dome:</strong> liquid and vapor coexist. Quality changes, but at fixed pressure the saturation temperature stays fixed.</li>
+          <li><strong>Outside the dome:</strong> you are in a single-phase region.</li>
+        </ul>
+      </section>
+
+      <section class="card span-4">
+        <h2>How to read the 3D dome</h2>
+        <ol>
+          <li>Pick a temperature.</li>
+          <li>Find the saturation pressure for that temperature.</li>
+          <li>Move from low quality to high quality across the dome.</li>
+          <li>The specific volume changes a lot because vapor is much less dense than liquid.</li>
+        </ol>
+      </section>
+
+      <section class="card span-4">
+        <h2>Useful warnings</h2>
+        <ul>
+          <li>This simulator is <strong>qualitative to semi-quantitative</strong>.</li>
+          <li>Near the critical point, simplified equations become less reliable.</li>
+          <li>For design work, use steam tables or a trusted property package.</li>
+        </ul>
+      </section>
+
+      <section class="card span-12">
+        <details>
+          <summary>Model assumptions and formulas used in this HTML</summary>
+          <p>This page uses a simple saturation-pressure model for water based on piecewise Antoine-type correlations, a smooth approximate fit for saturated-liquid specific volume, and an ideal-gas approximation for saturated-vapor specific volume, <code>v_g ≈ RT/P</code>, to create instructional plots. The 3D dome is built from <code>v = (1-x) v_f + x v_g</code> for quality <code>x</code> from 0 to 1.</p>
+        </details>
+        <div class="footer-note">
+          If you want, I can also make a <strong>version 2</strong> with <strong>tabs</strong>, <strong>quality sliders</strong>, <strong>an animated boiling process</strong>, <strong>steam-table based accuracy</strong>, or a <strong>mixture VLE diagram section</strong> for your thermodynamics course.
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const CONST = {
+      TcC: 373.946,
+      TcK: 647.096,
+      PcMPa: 22.064,
+      PcBar: 220.64,
+      tripleTC: 0.01,
+      triplePMPa: 0.000611657,
+      R: 0.4615 // kPa m^3 / kg / K for water vapor
+    };
+
+    function satPressureKPa(Tc) {
+      // Educational piecewise Antoine-like fit, valid roughly from 1C to critical region.
+      if (Tc <= 0.01) return 0.611657;
+      let A, B, C;
+      if (Tc <= 99.0) {
+        A = 8.07131; B = 1730.63; C = 233.426;
+      } else {
+        A = 8.14019; B = 1810.94; C = 244.485;
+      }
+      const mmHg = Math.pow(10, A - B / (C + Tc));
+      return mmHg * 0.133322368;
+    }
+
+    function satPressureMPa(Tc) {
+      return satPressureKPa(Tc) / 1000;
+    }
+
+    function vfApprox(Tc) {
+      // Smooth educational approximation of saturated-liquid specific volume [m^3/kg].
+      const theta = Math.max(0, Math.min(1, Tc / CONST.TcC));
+      return 0.001 + 0.0021 * Math.pow(theta, 6);
+    }
+
+    function vgApprox(Tc) {
+      const Tk = Tc + 273.15;
+      const PkPa = Math.max(0.611657, satPressureKPa(Tc));
+      return CONST.R * Tk / PkPa;
+    }
+
+    function linspace(a, b, n) {
+      const arr = [];
+      if (n === 1) return [a];
+      const step = (b - a) / (n - 1);
+      for (let i = 0; i < n; i++) arr.push(a + i * step);
+      return arr;
+    }
+
+    function format(num, digits=3) {
+      return Number(num).toLocaleString(undefined, { maximumFractionDigits: digits, minimumFractionDigits: digits });
+    }
+
+    function hexToRGBA(hex, alpha) {
+      const h = hex.replace('#','');
+      const bigint = parseInt(h, 16);
+      const r = (bigint >> 16) & 255;
+      const g = (bigint >> 8) & 255;
+      const b = bigint & 255;
+      return `rgba(${r},${g},${b},${alpha})`;
+    }
+
+    function themeColors() {
+      const body = document.body;
+      const styles = getComputedStyle(body);
+      return {
+        bg: styles.getPropertyValue('--panel').trim(),
+        paper: styles.getPropertyValue('--bg').trim(),
+        font: styles.getPropertyValue('--text').trim(),
+        grid: styles.getPropertyValue('--border').trim(),
+        accent: styles.getPropertyValue('--accent').trim(),
+        accent2: styles.getPropertyValue('--accent-2').trim(),
+        muted: styles.getPropertyValue('--muted').trim()
+      };
+    }
+
+    function commonLayout(title, extra={}) {
+      const c = themeColors();
+      return Object.assign({
+        title: { text: title, font: { color: c.font, size: 18 } },
+        paper_bgcolor: c.bg,
+        plot_bgcolor: c.bg,
+        font: { color: c.font },
+        margin: { l: 60, r: 20, t: 48, b: 55 },
+        legend: { orientation: 'h', y: -0.18 },
+      }, extra);
+    }
+
+    function buildSatArrays() {
+      const T = linspace(0.01, 373.7, 140);
+      const P = T.map(satPressureMPa);
+      const vf = T.map(vfApprox);
+      const vg = T.map(vgApprox);
+      return { T, P, vf, vg };
+    }
+
+    const sat = buildSatArrays();
+
+    function draw3D() {
+      const c = themeColors();
+      const T = linspace(1, 373.7, 90);
+      const q = linspace(0, 1, 34);
+      const X = [], Y = [], Z = [];
+      for (let i = 0; i < q.length; i++) {
+        const rowX = [], rowY = [], rowZ = [];
+        for (let j = 0; j < T.length; j++) {
+          const vf = vfApprox(T[j]);
+          const vg = vgApprox(T[j]);
+          const v = (1 - q[i]) * vf + q[i] * vg;
+          rowX.push(T[j]);
+          rowY.push(Math.log10(v));
+          rowZ.push(satPressureMPa(T[j]));
+        }
+        X.push(rowX); Y.push(rowY); Z.push(rowZ);
+      }
+
+      const vfLog = sat.vf.map(v => Math.log10(v));
+      const vgLog = sat.vg.map(v => Math.log10(v));
+
+      const surface = {
+        type: 'surface',
+        x: X,
+        y: Y,
+        z: Z,
+        opacity: 0.82,
+        colorscale: [
+          [0, hexToRGBA(c.accent, 1)],
+          [1, hexToRGBA(c.accent2, 1)]
+        ],
+        showscale: false,
+        name: 'Two-phase dome',
+        hovertemplate: 'T = %{x:.1f} °C<br>log10(v) = %{y:.3f}<br>P = %{z:.4f} MPa<extra>two-phase region</extra>'
+      };
+
+      const satLiquid = {
+        type: 'scatter3d', mode: 'lines',
+        x: sat.T, y: vfLog, z: sat.P,
+        line: { color: '#f8fafc', width: 7 },
+        name: 'Saturated liquid',
+        hovertemplate: 'T = %{x:.1f} °C<br>v_f = %{customdata:.5f} m³/kg<br>P_sat = %{z:.4f} MPa<extra></extra>',
+        customdata: sat.vf
+      };
+
+      const satVapor = {
+        type: 'scatter3d', mode: 'lines',
+        x: sat.T, y: vgLog, z: sat.P,
+        line: { color: '#fde68a', width: 7 },
+        name: 'Saturated vapor',
+        hovertemplate: 'T = %{x:.1f} °C<br>v_g = %{customdata:.4f} m³/kg<br>P_sat = %{z:.4f} MPa<extra></extra>',
+        customdata: sat.vg
+      };
+
+      const critical = {
+        type: 'scatter3d', mode: 'markers+text',
+        x: [CONST.TcC], y: [Math.log10(1/322)], z: [CONST.PcMPa],
+        text: ['Critical point'], textposition: 'top center',
+        marker: { color: '#ef4444', size: 6 },
+        name: 'Critical point',
+        hovertemplate: 'Critical point<br>T = 374 °C<br>P = 22.064 MPa<extra></extra>'
+      };
+
+      const layout = commonLayout('3D T-v-P dome of water', {
+        scene: {
+          bgcolor: c.bg,
+          xaxis: { title: 'Temperature, T (°C)', gridcolor: c.grid, zerolinecolor: c.grid, color: c.font },
+          yaxis: { title: 'log10(specific volume, m³/kg)', gridcolor: c.grid, zerolinecolor: c.grid, color: c.font },
+          zaxis: { title: 'Pressure, P (MPa)', gridcolor: c.grid, zerolinecolor: c.grid, color: c.font },
+          camera: { eye: { x: 1.5, y: 1.45, z: 0.85 } }
+        },
+        margin: { l: 0, r: 0, t: 48, b: 0 }
+      });
+
+      Plotly.newPlot('plot3d', [surface, satLiquid, satVapor, critical], layout, {responsive: true, displaylogo: false});
+    }
+
+    function drawPT() {
+      const c = themeColors();
+      const Tlv = sat.T;
+      const Plv = sat.P;
+
+      const Tsv = linspace(-40, CONST.tripleTC, 50);
+      const Psv = Tsv.map(t => {
+        const Tk = t + 273.15;
+        // simple qualitative sublimation fit through the triple point
+        const A = 23.6, B = 3750;
+        return Math.exp(A - B / Tk) / 1e6;
+      });
+
+      const Tsl = linspace(-22, 0.01, 18);
+      const Psl = Tsl.map((t, i) => 0.000611657 + i * (0.18 / 17));
+
+      const traces = [
+        { x: Tsv, y: Psv, type: 'scatter', mode: 'lines', name: 'Solid-vapor', line: { color: c.accent2, width: 3 } },
+        { x: Tsl, y: Psl, type: 'scatter', mode: 'lines', name: 'Solid-liquid', line: { color: '#22c55e', width: 3 } },
+        { x: Tlv, y: Plv, type: 'scatter', mode: 'lines', name: 'Liquid-vapor', line: { color: c.accent, width: 4 } },
+        { x: [CONST.tripleTC], y: [CONST.triplePMPa], type: 'scatter', mode: 'markers+text', text: ['Triple'], textposition: 'top right', name: 'Triple point', marker: { size: 8, color: '#f59e0b' } },
+        { x: [CONST.TcC], y: [CONST.PcMPa], type: 'scatter', mode: 'markers+text', text: ['Critical'], textposition: 'top left', name: 'Critical point', marker: { size: 8, color: '#ef4444' } }
+      ];
+
+      const layout = commonLayout('P-T phase map of water', {
+        xaxis: { title: 'Temperature, T (°C)', gridcolor: c.grid, color: c.font },
+        yaxis: { title: 'Pressure, P (MPa)', type: 'log', gridcolor: c.grid, color: c.font },
+        annotations: [
+          { x: -15, y: 0.03, text: 'Solid', showarrow: false, font: { color: c.font } },
+          { x: 120, y: 0.4, text: 'Liquid', showarrow: false, font: { color: c.font } },
+          { x: 160, y: 0.002, text: 'Vapor', showarrow: false, font: { color: c.font } }
+        ]
+      });
+
+      Plotly.newPlot('ptPlot', traces, layout, {responsive: true, displaylogo: false});
+    }
+
+    function drawTV() {
+      const c = themeColors();
+      const liquid = { x: sat.vf, y: sat.T, type: 'scatter', mode: 'lines', name: 'Saturated liquid', line: { color: c.accent, width: 4 } };
+      const vapor = { x: sat.vg, y: sat.T, type: 'scatter', mode: 'lines', name: 'Saturated vapor', line: { color: '#f59e0b', width: 4 }, fill: 'tonextx', fillcolor: hexToRGBA(c.accent, 0.18) };
+      const critical = { x: [1/322], y: [CONST.TcC], type: 'scatter', mode: 'markers+text', text: ['Critical'], textposition: 'top right', marker: { color: '#ef4444', size: 8 }, name: 'Critical point' };
+      const layout = commonLayout('T-v saturation dome', {
+        xaxis: { title: 'Specific volume, v (m³/kg)', type: 'log', gridcolor: c.grid, color: c.font },
+        yaxis: { title: 'Temperature, T (°C)', gridcolor: c.grid, color: c.font },
+        annotations: [
+          { x: 0.0009, y: 210, text: 'Compressed liquid', showarrow: false, font: { color: c.font } },
+          { x: 0.06, y: 180, text: 'Wet region', showarrow: false, font: { color: c.font } },
+          { x: 5, y: 220, text: 'Superheated vapor', showarrow: false, font: { color: c.font } }
+        ]
+      });
+      Plotly.newPlot('tvPlot', [liquid, vapor, critical], layout, {responsive: true, displaylogo: false});
+    }
+
+    function drawPV() {
+      const c = themeColors();
+      const liquid = { x: sat.vf, y: sat.P, type: 'scatter', mode: 'lines', name: 'Saturated liquid', line: { color: c.accent, width: 4 } };
+      const vapor = { x: sat.vg, y: sat.P, type: 'scatter', mode: 'lines', name: 'Saturated vapor', line: { color: '#f59e0b', width: 4 }, fill: 'tonextx', fillcolor: hexToRGBA(c.accent2, 0.15) };
+      const critical = { x: [1/322], y: [CONST.PcMPa], type: 'scatter', mode: 'markers+text', text: ['Critical'], textposition: 'top right', marker: { color: '#ef4444', size: 8 }, name: 'Critical point' };
+      const layout = commonLayout('P-v saturation dome', {
+        xaxis: { title: 'Specific volume, v (m³/kg)', type: 'log', gridcolor: c.grid, color: c.font },
+        yaxis: { title: 'Pressure, P (MPa)', type: 'log', gridcolor: c.grid, color: c.font },
+        annotations: [
+          { x: 0.00105, y: 1.5, text: 'Liquid side', showarrow: false, font: { color: c.font } },
+          { x: 0.08, y: 0.09, text: 'Two-phase region', showarrow: false, font: { color: c.font } },
+          { x: 10, y: 0.12, text: 'Vapor side', showarrow: false, font: { color: c.font } }
+        ]
+      });
+      Plotly.newPlot('pvPlot', [liquid, vapor, critical], layout, {responsive: true, displaylogo: false});
+    }
+
+    function invertSatTFromPressureKPa(PkPa) {
+      // valid for 0.611 kPa to near critical
+      let lo = 0.01, hi = 373.8;
+      if (PkPa <= 0.611657) return 0.01;
+      if (PkPa >= 22064) return CONST.TcC;
+      for (let i = 0; i < 70; i++) {
+        const mid = 0.5 * (lo + hi);
+        const Pmid = satPressureKPa(mid);
+        if (Pmid < PkPa) lo = mid; else hi = mid;
+      }
+      return 0.5 * (lo + hi);
+    }
+
+    function drawHeatingPath() {
+      const c = themeColors();
+      const pBar = parseFloat(document.getElementById('pSlider').value);
+      const pKPa = pBar * 100;
+      document.getElementById('pLabel').textContent = format(pBar, 2) + ' bar';
+
+      const Tsat = invertSatTFromPressureKPa(pKPa);
+      const vf = vfApprox(Tsat);
+      const vg = CONST.R * (Tsat + 273.15) / pKPa;
+
+      document.getElementById('tsatValue').textContent = format(Tsat, 1) + ' °C';
+      document.getElementById('vfValue').textContent = format(vf, 4) + ' m³/kg';
+      document.getElementById('vgValue').textContent = format(vg, 3) + ' m³/kg';
+
+      const T1 = linspace(Math.max(5, Tsat - 80), Tsat, 35);
+      const v1 = T1.map(t => vfApprox(t));
+      const q = linspace(0, 1, 40);
+      const v2 = q.map(x => (1 - x) * vf + x * vg);
+      const T2 = q.map(() => Tsat);
+      const T3 = linspace(Tsat, Math.min(500, Tsat + 180), 45);
+      const v3 = T3.map(t => CONST.R * (t + 273.15) / pKPa);
+
+      const domeL = { x: sat.vf, y: sat.T, mode: 'lines', type: 'scatter', name: 'Sat. liquid', line: { color: c.accent, width: 3 } };
+      const domeV = { x: sat.vg, y: sat.T, mode: 'lines', type: 'scatter', name: 'Sat. vapor', line: { color: '#f59e0b', width: 3 } };
+      const path1 = { x: v1, y: T1, mode: 'lines', type: 'scatter', name: 'Compressed-liquid heating', line: { color: '#22c55e', width: 4 } };
+      const path2 = { x: v2, y: T2, mode: 'lines', type: 'scatter', name: 'Boiling at constant P', line: { color: '#eab308', width: 5 } };
+      const path3 = { x: v3, y: T3, mode: 'lines', type: 'scatter', name: 'Superheating', line: { color: '#ef4444', width: 4 } };
+      const points = {
+        x: [vf, vg], y: [Tsat, Tsat], type: 'scatter', mode: 'markers+text',
+        text: ['sat. liquid', 'sat. vapor'], textposition: 'bottom center',
+        marker: { size: 8, color: '#f8fafc' }, name: 'Key states'
+      };
+
+      const layout = commonLayout(`Constant-pressure heating path at ${format(pBar,2)} bar`, {
+        xaxis: { title: 'Specific volume, v (m³/kg)', type: 'log', gridcolor: c.grid, color: c.font },
+        yaxis: { title: 'Temperature, T (°C)', gridcolor: c.grid, color: c.font },
+        annotations: [
+          { x: vf*1.1, y: Tsat+10, text: 'Start boiling here', showarrow: true, arrowcolor: c.font, font: { color: c.font } }
+        ]
+      });
+
+      Plotly.newPlot('heatingPlot', [domeL, domeV, path1, path2, path3, points], layout, {responsive: true, displaylogo: false});
+    }
+
+    function renderAll() {
+      draw3D();
+      drawPT();
+      drawTV();
+      drawPV();
+      drawHeatingPath();
+    }
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      renderAll();
+    });
+
+    document.getElementById('reset3d').addEventListener('click', () => {
+      draw3D();
+    });
+
+    document.getElementById('pSlider').addEventListener('input', drawHeatingPath);
+
+    renderAll();
+  </script>
+</body>
+</html>
